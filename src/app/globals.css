@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* ─── Tailwind theme ─────────────────────────────
+   Spacing replaces the default multiplier scale.
+   Colors are inline — utilities reference CSS vars
+   directly so they respond to theme state changes.
+   ─────────────────────────────────────────────── */
+@theme {
+  --spacing: initial;
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+  --spacing-48: 192px;
+}
+
+@theme inline {
+  /* Semantic aliases → opacity steps */
+  --color-fg:      var(--color--foreground--100);
+  --color-muted:   var(--color--foreground--50);
+  --color-subtle:  var(--color--foreground--25);
+  --color-border:  var(--color--foreground--15);
+  --color-surface: var(--color--foreground--5);
+  --color-bg:      var(--color--background--100);
+  --color-bg-0:    var(--color--background--0);
+
+  /* Full opacity ladder for fine-grained use */
+  --color-fg-66:  var(--color--foreground--66);
+  --color-fg-50:  var(--color--foreground--50);
+  --color-fg-33:  var(--color--foreground--33);
+  --color-fg-25:  var(--color--foreground--25);
+  --color-fg-20:  var(--color--foreground--20);
+  --color-fg-15:  var(--color--foreground--15);
+  --color-fg-10:  var(--color--foreground--10);
+  --color-fg-5:   var(--color--foreground--5);
+  --color-fg-0:   var(--color--foreground--0);
+
+  --font-eiko: var(--font-eiko);
+  --font-inter: var(--font-inter);
+}
+
+/* ─── Typography utilities ───────────────────── */
+
+@utility text-caption {
+  font-size: 16px;
+  line-height: 1.25;
+  font-family: var(--font-inter);
+  font-weight: 500;
+}
+
+@utility text-body-sm {
+  font-size: 15px;
+  line-height: 1.5;
+  font-family: var(--font-inter);
+  font-weight: 400;
+}
+
+@utility text-body {
+  font-size: 17px;
+  line-height: 1.6;
+  font-family: var(--font-inter);
+  font-weight: 400;
+}
+
+@utility text-body-lg {
+  font-size: 18px;
+  line-height: 1.5;
+  font-family: var(--font-inter);
+  font-weight: 400;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+@utility text-h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-family: var(--font-eiko);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility text-h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  font-family: var(--font-eiko);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+}
+
+@utility text-h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-family: var(--font-eiko);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+
+  @media (min-width: 768px) {
+    font-size: 56px;
+    line-height: 1.25;
+  }
+}
+
+/* Essay section title — Eiko, one step under a case study h2 (32px desktop). */
+@utility text-section-title {
+  font-size: 24px;
+  line-height: 1.2;
+  font-family: var(--font-eiko);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+@utility text-display {
+  font-size: 36px;
+  line-height: 1.3;
+  font-family: var(--font-eiko);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+
+  @media (min-width: 768px) {
+    font-size: 64px;
+    line-height: 1.5;
+  }
+}
+
+/* ─── Container utilities ────────────────────── */
+
+@utility container-prose {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@utility container-layout {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@utility container-wide {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ─── Base + theme ───────────────────────────────
+   Two channel vars per theme (--_fg, --_bg).
+   All opacity steps are computed once on body and
+   update automatically when the channels change.
+   ─────────────────────────────────────────────── */
+
+@layer base {
+  body {
+    /* Default = dark (black bg / white fg); users can switch to white via the
+       ThemePicker. */
+    --_fg: 255 255 255;
+    --_bg: 0 0 0;
+
+    --color--foreground--100: rgb(var(--_fg) / 1);
+    --color--foreground--66:  rgb(var(--_fg) / 0.75);
+    --color--foreground--50:  rgb(var(--_fg) / 0.62);
+    --color--foreground--33:  rgb(var(--_fg) / 0.45);
+    --color--foreground--25:  rgb(var(--_fg) / 0.36);
+    --color--foreground--20:  rgb(var(--_fg) / 0.2);
+    --color--foreground--15:  rgb(var(--_fg) / 0.15);
+    --color--foreground--10:  rgb(var(--_fg) / 0.1);
+    --color--foreground--5:   rgb(var(--_fg) / 0.05);
+    --color--foreground--0:   rgb(var(--_fg) / 0);
+    --color--background--100: rgb(var(--_bg) / 1);
+    --color--background--0:   rgb(var(--_bg) / 0);
+
+    background-color: var(--color--background--100);
+    color: var(--color--foreground--100);
+    transition: background-color 600ms ease, color 600ms ease;
+  }
+
+  body.theme--16 { --_fg: 0 0 0;       --_bg: 255 255 255; } /* white  */
+  body.theme--07 { --_fg: 243 216 184; --_bg: 157 68 51;   } /* terracotta */
+  body.theme--02 { --_fg: 183 212 245; --_bg: 24 41 56;   } /* blue   */
+  body.theme--03 { --_fg: 207 188 236; --_bg: 46 50 72;   } /* purple */
+  body.theme--00 { --_fg: 255 255 255; --_bg: 0 0 0;       } /* black  */
+}
+
+/* ─── Intro reveal ───────────────────────────── */
+
+@keyframes page-reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page-content] {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* A section divider directly after the challenge callout drops its line (the
+   challenge already introduces its own rule above). It keeps a 40px top gap
+   so that, with the 24px the opening element gets below the divider, the next
+   section's kicker sits a full 64px under the challenge statement. */
+.challenge-end + .section-divider {
+  border-top-width: 0;
+  margin-top: 40px;
+}
+
+/* Every section (except the first) gets the same 24px gap below its divider,
+   whatever element opens the section (title, sub-heading, or figure). */
+.section-divider:not(:first-child) + * {
+  margin-top: 1.5rem;
+}
+
+/* Essay section title: the element right after it sits spacing-4 (16px) below,
+   overriding the space-above default so titles hug their opening paragraph. */
+.essay-heading + * {
+  margin-top: 16px;
+}
+
+/* Inline eyebrow kicker: the paragraph it introduces hugs it (spacing-3). */
+.essay-eyebrow + * {
+  margin-top: 12px;
+}
+
+/* Inline text link: a light underline is always shown (affordance); on hover a
+   full-strength underline wipes in from the left over it. Colours track the
+   theme foreground, so it adapts across themes. */
+.link {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(
+      color-mix(in oklab, currentColor 35%, transparent),
+      color-mix(in oklab, currentColor 35%, transparent)
+    );
+  background-repeat: no-repeat;
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  padding-bottom: 3px;
+  transition: background-size 0.4s cubic-bezier(0.33, 0, 0.1, 1);
+}
+.link:hover {
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Theme-swapped figure variants. Default (dark themes) shows the `-dark`
+   image; the white theme shows the base image. Only applied when a figure
+   ships both a base and a `*-dark` file. */
+.fig-light { display: none; }
+.fig-dark { display: block; }
+body.theme--16 .fig-light { display: block; }
+body.theme--16 .fig-dark { display: none; }
+

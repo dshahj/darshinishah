@@ -1,0 +1,128 @@
+---
+title: "Token Architecture & Dark Mode"
+subtitle: "Rebuilding Ink's foundation so theming is a property of the system rather than a project, and proving it by shipping a theme."
+company: "Carta"
+year: "2024"
+order: 3
+role: "Staff Designer — Token Architecture, Semantic Naming, Production Implementation, Accessibility Review"
+team:
+  - "[Engineering partner — to confirm]"
+  - "[Brand partner — to confirm]"
+timeline: "Three months from conception to release, shipped all at once. Live in production. The foundation the AI ecosystem work was later built on."
+hero: "/work/dark-mode-tokens/hero.png"
+---
+
+## Overview
+
+Dark mode is usually treated as a feature request. It is actually an audit. You cannot build a second theme on a token system that encodes one theme's assumptions, and Ink's tokens encoded plenty: hard-coded hex values, names that described appearance instead of purpose, and spacing, radii, and elevation living outside the system entirely as conventions enforced by review and memory.
+
+So I rebuilt the foundation first. I audited every token in the system by hand, in Figma and in code, restructured everything into three tiers, primitive, semantic, and component, and then proved the architecture by shipping dark mode across all 62 components. Three months from conception to release, shipped all at once.
+
+I wrote 95% of the production implementation in Claude Code. Engineering reviewed and merged it.
+
+## Highlights
+
+<Figure src="/work/dark-mode-tokens/fig-0-1.png" caption="0.1 — The three tiers: primitives hold values, semantics hold decisions, components hold exceptions." />
+<Figure src="/work/dark-mode-tokens/fig-0-2.png" caption="0.2 — The old palette versus the new ramps: appearance names versus intent names." />
+<Figure src="/work/dark-mode-tokens/fig-0-3.png" caption="0.3 — The same component under both themes, no component-level overrides." />
+<Figure src="/work/dark-mode-tokens/fig-0-4.png" caption="0.4 — Carta in dark mode." />
+
+## Background
+
+### A token named for its appearance cannot change.
+
+A token named gray-200 tells you what it looks like. It does not tell you what it is for, which means it cannot change when the context changes. Multiply that across a library and every theme becomes a fork.
+
+Ink had the additional problem that only color was really tokenized. Type, spacing, radii, and elevation were conventions, and conventions do not survive contact with a second theme. Dark mode made all of it unavoidable: users kept asking, leadership wanted it, and it was structurally impossible.
+
+<Figure src="/work/dark-mode-tokens/fig-1-0.png" caption="1.0 — The audit: every primitive, every place it was used." />
+
+<Challenge>Rebuild the token foundation so that theming is a property of the system rather than a project, and prove it by shipping a theme.</Challenge>
+
+## Challenges
+
+<Eyebrow>Challenges</Eyebrow>
+
+#### Figma and code disagreed.
+
+The design source was simpler than the codebase it described. A dropdown was one component in Figma; in code it was a legacy version, a current version, and an odd v2, all live, all needing the migration. Code also held elements Figma had never captured, each one a color decision nobody had made yet. No single source could be trusted as the baseline, so the audit had to happen in both places.
+
+#### Every token had to be checked by hand.
+
+Correctness depended on intent, and intent wasn't written down anywhere. I went through the system manually, then reviewed each of the 62 components in code against its design. Slow, and it built the knowledge that later let me catch AI tools making the same mistakes humans had.
+
+#### Misapplications looked fine.
+
+A hard-coded value where a semantic token belonged renders identically in light mode. The errors were invisible until you tried to theme, which is exactly when you can't afford them.
+
+#### The fix couldn't break anything.
+
+Hundreds of screens depended on the existing tokens. The restructure had to land underneath a live product without visual regressions.
+
+## Three Tiers
+
+### Primitives hold values. Semantics hold decisions. Components hold exceptions.
+
+Primitives are the raw scale and carry no opinion. Semantic tokens carry the decision: background-default, surface-hover, border-focus, text-subtle, feedback-negative-subtle. They are the only layer most consumers ever touch. Component tokens exist for genuine exceptions and are deliberately hard to add, because the easiest way to lose a token system is to let every component define its own.
+
+Theming happens entirely at the semantic layer. That is the whole architecture: swap one layer, and every surface downstream resolves correctly without touching a component.
+
+<Figure src="/work/dark-mode-tokens/fig-2-0.png" caption="2.0 — The three tiers, and the rule that nothing skips a layer." />
+
+#### The semantic layer had to speak Carta's language, not just UI's.
+
+Equity states and data visualization carry meaning in this product, gains and losses, vested and unvested, so they became semantic categories of their own rather than ad hoc picks from the primitive ramps. A chart's negative value means something. The token says so.
+
+#### Color was the loudest problem, not the only one.
+
+Extending tokenization to type, spacing, radii, and elevation was the less visible half of the work and the half that made the system durable. Elevation in particular does not translate between themes: shadow carries depth on light surfaces and does almost nothing on dark ones, so the semantic layer had to express elevation as intent rather than as a shadow value.
+
+<Figure src="/work/dark-mode-tokens/fig-2-1.png" caption="2.1 — The semantic layer: surfaces, borders, text, feedback, equity, data viz." />
+
+## Dark Mode
+
+### Component by component, not a global switch.
+
+The pipeline for each of the 62 components: iterate the visual in Figma, translate it to code, migrate it to semantic tokens, theme it, judge it on screen, and hand the PR to engineering for review and merge. The semantic layer resolved most decisions automatically. The last stretch was taste, checked surface by surface.
+
+Some components resisted the systematic answer. Bubbles and tags, styled for light mode, turned noisy when the palette flipped, so they got a deliberately different dark treatment rather than an inversion. Dark mode is as much a visual exercise as an architectural one, and the overrides are where the design actually lives.
+
+#### I wrote the implementation. Engineering owned the review.
+
+I shipped 95% of the dark mode production code in Claude Code. This was not a prototype handed over. It was the migration itself: token definitions, component updates, and the theme resolution work, opened as PRs and merged after engineering review.
+
+The reason this matters is not the percentage. It is that the person who defined the semantics was the person who found out where they broke, in the codebase, at the point of failure, instead of receiving that information secondhand three sprints later.
+
+<Figure src="/work/dark-mode-tokens/fig-3-0.png" caption="3.0 — Carta in dark mode." />
+
+## Quality Assurance
+
+### Before release, I got every engineering team in a room.
+
+Shipping a foundation change all at once, under a live product, meant no team could discover a broken surface after the fact. So I proposed a pre-ship audit: every engineering team, together, walking their product areas against the new tokens in code, confirming nothing broke before anything shipped.
+
+Alongside it, I ran the accessibility review myself, contrast and legibility across both themes, and our brand partner gave the visual signoff. Then dark mode shipped, all at once, three months after the first conversation.
+
+## Impact
+
+### Adding a theme became a configuration problem, not a migration.
+
+Dark mode shipped across the entire product in one release, with no team reporting a broken surface. Ink now themes at the semantic layer, and the token vocabulary became the single shared language between design and code, so the two can't quietly disagree, and neither can Figma and the codebase.
+
+The impact that mattered most arrived a year later. When AI tools started generating Carta UI, the semantic architecture was what made them teachable: a model reading surface-hover can apply it correctly, while a model reading gray-200 is guessing. Machine-readable tokens weren't the goal of this work. They were the consequence of doing it right.
+
+## Reflections
+
+#### Name for intent, not appearance.
+
+Appearance names are accurate once and wrong forever after.
+
+#### Audit in code, not just in design.
+
+Figma was simpler than reality. The truth about a system lives in what shipped, and that's where the fixing has to happen.
+
+#### Build the theme to test the architecture.
+
+The theme is the assertion, and shipping it is the only proof the foundation holds.
+
+<Closing>A token system is not a list of values. It is a set of decisions, written down in a place the system can act on.</Closing>
