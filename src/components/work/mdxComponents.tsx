@@ -19,7 +19,7 @@ export function childrenText(node: ReactNode): string {
 
 /* Maps Markdown elements onto the site's typography system, and adds a
    couple of authoring helpers usable directly inside .mdx bodies:
-     <Figure src="/work/slug/x.png" alt="…" caption="…" />
+     <Figure src="/work/slug/x.svg" alt="…" caption="…" />
      <Video src="/work/slug/demo.mp4" caption="…" />
    Media paths are relative to /public. */
 

@@ -32,7 +32,7 @@ team:
   - "Name, Role"
   - "Name, Role"
 timeline: "2025, live in production."
-hero: "/work/<slug>/hero.png"  # relative to /public
+hero: "/work/<slug>/hero.svg"  # relative to /public
 ---
 ```
 
@@ -77,7 +77,7 @@ Opening framing paragraph.
 
 ## Highlights
 
-<Figure src="/work/<slug>/fig-0-1.png" caption="0.1 — Caption." />
+<Figure src="/work/<slug>/fig-0-1.svg" caption="0.1 — Caption." />
 
 ## Background
 
@@ -92,8 +92,6 @@ Paragraph.
 <Challenge>One-line goal statement — keep it on a single line.</Challenge>
 
 ## Challenges
-
-<Eyebrow>Challenges</Eyebrow>
 
 #### First problem.
 

@@ -46,7 +46,7 @@ export default function WritingIndex() {
                   <Link
                     key={a.slug}
                     href={`/writing/${a.slug}`}
-                    className="group block transition-opacity hover:opacity-60"
+                    className="group block transition-opacity opacity-80 hover:opacity-100"
                   >
                     <Heading level={2} className="mb-1 text-fg">
                       {a.title}

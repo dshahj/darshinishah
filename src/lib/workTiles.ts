@@ -21,18 +21,18 @@ export const WORK_TILES: WorkTile[] = [
     slug: "docs-platform",
     name: "Ink Documentation Platform Redesign",
     year: "2025",
-    claim: "Turning scattered wiki pages into a structured, searchable knowledge base for 100+ engineers and designers",
+    claim: "Turning a sprawling, distrusted docs site into a single source of truth for humans and machines.",
   },
   {
     slug: "dark-mode-tokens",
     name: "Token Architecture & Dark Mode",
     year: "2024",
-    claim: "A multi-brand token system and dark mode that ships across web, iOS, and Android from a single source",
+    claim: "Rebuilding Ink's token architecture into scalable semantic foundations.",
   },
   {
     slug: "adaptive-insights",
     name: "Adaptive Insights & Acquisitions Playbook",
     year: "2018–2024",
-    claim: "A cross-product design playbook that unified six acquired products into a coherent Workday experience",
+    claim: "Integrating a $1.55B acquisition into Workday's platform, then codifying the playbook.",
   },
 ];

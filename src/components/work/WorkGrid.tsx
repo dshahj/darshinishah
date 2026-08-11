@@ -9,11 +9,13 @@ import { publicFileExists } from "@/lib/work";
 function tileMedia(slug: string): string | null {
   const candidates = [
     `/work/${slug}/tile.mp4`,
+    `/work/${slug}/tile.webm`,
     `/work/${slug}/tile.mov`,
     `/work/${slug}/tile.svg`,
     `/work/${slug}/tile.png`,
     `/work/${slug}/tile.jpg`,
     `/work/${slug}/hero.mp4`,
+    `/work/${slug}/hero.webm`,
     `/work/${slug}/hero.mov`,
     `/work/${slug}/hero.svg`,
     `/work/${slug}/hero.png`,
@@ -39,7 +41,7 @@ export function WorkGrid() {
           <Link
             key={tile.slug}
             href={`/work/${tile.slug}`}
-            className="relative z-60 bg-bg col-span-full block transition-opacity duration-300 hover:opacity-70 mb-16"
+            className="relative z-60 bg-bg col-span-full block transition-opacity duration-300 opacity-80 hover:opacity-100 mb-16"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-[20px]">
               {/* Media — 8 cols, aligned with the title; shown complete (no crop) */}

@@ -22,8 +22,12 @@ export interface WorkMeta {
   team?: string[];
   /** Timeline & status line, shown in the case study header. */
   timeline?: string;
+  /** Live site URL, linked from the subtitle when present. */
+  liveUrl?: string;
   /** Path under /public, e.g. "/work/ink-ai-ecosystem/hero.png". */
   hero?: string;
+  /** Optional caption shown beneath the hero. */
+  heroCaption?: string;
   /** Lower numbers sort first in the work grid. */
   order?: number;
 }

@@ -75,10 +75,10 @@ export default function Home() {
 
             <Link
               href="/writing/design-systems-for-machines"
-              className="group block transition-opacity hover:opacity-60 md:grid md:grid-cols-8 md:gap-x-[20px]"
+              className="group block transition-opacity opacity-80 hover:opacity-100 md:grid md:grid-cols-8 md:gap-x-[20px]"
             >
               <Caption as="p" className="text-subtle uppercase tracking-[0.08em] mb-3 md:col-span-8">
-                July 2026
+                August 2026
               </Caption>
               <Heading level={2} className="mb-3 md:col-span-8">
                 Design systems for machines that design
@@ -87,7 +87,7 @@ export default function Home() {
                 AI tools now consume the same design system your team does, and
                 they don&apos;t interpret ambiguity generously. Six layers of
                 what an agentic design system needs, from what we shipped at
-                Carta to what nobody has built yet.
+                Carta to what doesn&apos;t exist yet.
               </Body>
             </Link>
           </div>
@@ -105,12 +105,17 @@ export default function Home() {
             ))}
           </div>
           <div className="col-span-full md:col-start-5 md:col-span-6 mt-8 md:mt-12">
-            <Body className="text-fg">
-              Good design does one thing well before it tries to do everything.
-              I care about clarity over cleverness, systems that earn trust
-              through consistency, and work that respects the person using it.
-              Beautiful isn&apos;t a nice-to-have — it&apos;s a signal that the
-              thinking went all the way through.
+            <Body className="text-muted">
+              These are my core values, in that order, because each one makes the
+              next possible. I came to them through architecture, and it&apos;s why
+              I work on systems. In the buildings I love, the structure isn&apos;t
+              hidden behind the beauty. The structure is the beauty. The grid is
+              beautiful. I build product the same way. Find the one logic that runs
+              through everything, make it earn its place in what people ship, and
+              sweat the details nobody will ever see. Do that, and the beauty takes
+              care of itself. It&apos;s also why I love this work. A system done
+              right makes everyone who builds on it better, people and machines
+              alike.
             </Body>
           </div>
         </Section>
@@ -132,7 +137,7 @@ export default function Home() {
               <Heading level={2} className="mb-1">Staff Designer</Heading>
               <Caption as="p" className="text-muted mb-2">May 2024–Present</Caption>
               <Body className="text-muted">
-                Rebuilt Ink as shared infrastructure for AI-generated interfaces. Defined UI primitives, generation constraints, and MCP patterns that govern every AI-generated surface at Carta.
+                Rebuilt Ink as shared infrastructure for AI-generated interfaces. Built the skills, MCP patterns, and surface taxonomy that govern AI output at Carta.
               </Body>
             </div>
             <div>
@@ -140,19 +145,19 @@ export default function Home() {
                 <a href="https://workday.com" target="_blank" rel="noopener noreferrer" className="link">Workday</a>
               </Body>
               <Heading level={2} className="mb-1">Product Designer → Staff</Heading>
-              <Caption as="p" className="text-muted mb-2">Aug 2016–Apr 2024</Caption>
+              <Caption as="p" className="text-muted mb-2">Aug 2016–May 2024</Caption>
               <Body className="text-muted">
-                Co-founded Canvas, Workday&apos;s design system, and grew with it from Product Designer to Staff. Led token architecture, accessibility modernization across 15 product teams, and codified the acquisitions design playbook still used across every Workday integration.
+                Co-founded Canvas, Workday&apos;s design system, and grew with it from Product Designer to Staff. Led token architecture, accessibility modernization across 15 product teams, and codified the acquisitions design playbook.
               </Body>
             </div>
             <div>
               <Body size="lg" className="text-fg mb-1">
                 <a href="https://garciatamjidi.com" target="_blank" rel="noopener noreferrer" className="link">Garcia Tamjidi Architecture Design</a>
               </Body>
-              <Heading level={2} className="mb-1">Designer</Heading>
+              <Heading level={2} className="mb-1">Brand Environment Designer</Heading>
               <Caption as="p" className="text-muted mb-2">Oct 2014–Jul 2016</Caption>
               <Body className="text-muted">
-                Designed immersive brand environments for cultural and civic institutions. Work recognized in Wallpaper Magazine, Office Snapshots, and Dezeen.
+                Designed immersive brand environments for clients including Kendo, Index Ventures, and Elastic. Work recognized in Wallpaper, Dezeen, and Minimalissimo.
               </Body>
             </div>
           </div>
@@ -236,10 +241,10 @@ export default function Home() {
           </div>
           <div className="col-span-full md:col-start-5 md:col-span-6 flex flex-col gap-4 md:gap-6">
             <Body className="text-fg">
-              For over a decade, my work has centered on one conviction: the system underneath a product matters more than any single surface. That has taken different forms over the years, from physical brand environments to enterprise design systems to, most recently, systems that machines can build with. I currently lead <Ext href="https://ink.carta.com/">Ink</Ext>, <Ext href="https://carta.com/">Carta</Ext>&apos;s design system, through its evolution into an AI-native system.
+              For over a decade, I&apos;ve worked from one conviction: the system underneath a product matters more than any single surface. That has taken different forms over the years, from physical brand environments to enterprise design systems. Most recently, it&apos;s systems that machines can build with. I currently lead <Ext href="https://ink.carta.com/">Ink</Ext>, <Ext href="https://carta.com/">Carta</Ext>&apos;s design system, through its evolution into an AI-native system.
             </Body>
             <Body className="text-fg">
-              Before Carta, I spent eight years at <Ext href="https://www.workday.com/">Workday</Ext>, where I co-founded what became <Ext href="https://canvas.workday.com/">Canvas</Ext>, the design system the company still runs on, and grew with it from Product Designer to Staff. I started my career at <Ext href="https://garciatamjidi.com/">Garcia Tamjidi Architecture Design</Ext>, creating brand environments for clients including Kendo, Index Ventures, and Elastic, with work featured in <Ext href="https://www.wallpaper.com/architecture/garcia-tamjidi-crafts-kendo-san-francisco-office">Wallpaper</Ext>, <Ext href="https://www.dezeen.com/2017/03/08/garcia-tamjidi-architecture-design-minimal-office-interior-san-francisco-cosmetics-company-kendo/">Dezeen</Ext>, and <Ext href="https://minimalissimo.com/articles/index-ventures">Minimalissimo</Ext>. I hold a Masters in Architecture from Parsons, and that training still runs through everything I make: I design the system first and trust the surfaces to follow.
+              Before Carta, I spent eight years at <Ext href="https://www.workday.com/">Workday</Ext>, where I co-founded what became <Ext href="https://canvas.workday.com/">Canvas</Ext>, the design system the company still runs on. I grew with it from Product Designer to Staff. I started my career at <Ext href="https://garciatamjidi.com/">Garcia Tamjidi Architecture Design</Ext>, creating brand environments for clients including Kendo, Index Ventures, and Elastic. That work was featured in <Ext href="https://www.wallpaper.com/architecture/garcia-tamjidi-crafts-kendo-san-francisco-office">Wallpaper</Ext>, <Ext href="https://www.dezeen.com/2017/03/08/garcia-tamjidi-architecture-design-minimal-office-interior-san-francisco-cosmetics-company-kendo/">Dezeen</Ext>, and <Ext href="https://minimalissimo.com/articles/index-ventures">Minimalissimo</Ext>. I hold a Masters in Architecture from Parsons. That training still runs through everything I make. I design the system first and trust the surfaces to follow.
             </Body>
             <Body className="text-fg">
               I live in San Francisco with my husband and son. On the side I run Kaarhaus, a small studio practice working with Indian village artisans on geometric embroidery.
@@ -248,7 +253,7 @@ export default function Home() {
               href="/dshah resume 2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-body text-fg hover:opacity-50 transition-opacity mt-8 inline-flex items-center gap-1"
+              className="text-body text-fg opacity-80 hover:opacity-100 transition-opacity mt-8 inline-flex items-center gap-1"
             >
               View Resume
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -262,7 +267,7 @@ export default function Home() {
         <Section id="contact">
           <a
             href="mailto:hello@darshinishah.com"
-            className="col-span-full md:col-start-5 md:col-span-4 text-body text-fg hover:opacity-50 transition-opacity"
+            className="col-span-full md:col-start-5 md:col-span-4 text-body text-fg opacity-80 hover:opacity-100 transition-opacity"
           >
             hello@darshinishah.com
           </a>
@@ -270,7 +275,7 @@ export default function Home() {
             href="https://www.linkedin.com/in/sdarshini/"
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-full md:col-start-9 md:col-span-2 text-body text-fg hover:opacity-50 transition-opacity mt-2 md:mt-0 md:text-right"
+            className="col-span-full md:col-start-9 md:col-span-2 text-body text-fg opacity-80 hover:opacity-100 transition-opacity mt-2 md:mt-0 md:text-right"
           >
             LinkedIn
           </a>

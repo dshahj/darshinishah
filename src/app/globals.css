@@ -196,7 +196,6 @@
   }
 
   body.theme--16 { --_fg: 0 0 0;       --_bg: 255 255 255; } /* white  */
-  body.theme--07 { --_fg: 243 216 184; --_bg: 157 68 51;   } /* terracotta */
   body.theme--02 { --_fg: 183 212 245; --_bg: 24 41 56;   } /* blue   */
   body.theme--03 { --_fg: 207 188 236; --_bg: 46 50 72;   } /* purple */
   body.theme--00 { --_fg: 255 255 255; --_bg: 0 0 0;       } /* black  */

@@ -4,65 +4,72 @@ subtitle: "Turning a sprawling, distrusted docs site into a single source of tru
 company: "Carta"
 year: "2025"
 order: 2
-role: "Staff Designer — Information Architecture, Content Strategy, System Consolidation, Governance"
+role: "Staff Designer. Information Architecture, Content Strategy, Visual Design, System Consolidation, Governance"
 team:
-  - "Evan McCormack, Director of UX"
-  - "Tammy Chen, Visual Designer"
+  - "Evan McCormack, Director of Design"
   - "Tassia Accioly, Engineer"
   - "Nicholas Klunder, Engineer"
   - "Naveed Nadjmabadi, Engineering Manager"
-timeline: "Kicked off May 2025. Live at ink.carta.com, single source of truth for 7 product teams."
-hero: "/work/docs-platform/hero.mp4"
+timeline: "May 2025 – January 2026"
+liveUrl: "https://ink.carta.com"
+hero: "/work/docs-platform/hero.webm"
 ---
 
 ## Overview
 
-Ink's documentation had grown the way most design system docs grow: organically, and into a mess. The site held 330 pages describing 186 components, organized in ways that made sense to the people who built them and to nobody else. Designers told us plainly: "Because of the lack of guidance, I worry that I'm using Ink components incorrectly."
+Ink's documentation had grown the way most design system docs grow. It happened organically, and it turned into a mess. The site held 330 pages describing 186 components. They were organized in a way that made sense to the people who built them and to nobody else. Designers told us plainly: "Because of the lack of guidance, I worry that I'm using Ink components incorrectly."
 
-I led the redesign into a single source of truth for humans and machines. That meant consolidating 186 components to 62 and 330 pages to 125, rebuilding the information architecture around how people actually think, rewriting every page that survived, and structuring it all so AI tools could parse it as reliably as people could read it.
+Then the docs got a second audience. We were building Ask Ink, an AI assistant that reads these pages to answer questions. An assistant is only as good as the corpus it reads. 330 contradictory pages would have produced confident nonsense. This was never only a docs project. It was the data cleanup that Carta's AI ecosystem would depend on.
 
-The site now sees 150 to 300 weekly active users across design and engineering, with 70 to 85% search success and 80% of feedback resolved within 7 days.
+So I led the rebuild into a single source of truth for humans and machines. The component count dropped from 186 to 64, and the pages from 330 to 125. I reorganized the information around what people are trying to do, not how it was built. I rewrote every page that survived. Then I structured all of it so an agent could parse it as reliably as a person could read it.
 
-## Highlights
-
-<Figure src="/work/docs-platform/fig-0-1.png" caption="0.1 — The docs site, before and after." />
-<Figure src="/work/docs-platform/fig-0-2.png" caption="0.2 — 186 components to 62. 330 pages to 125." />
-<Figure src="/work/docs-platform/fig-0-3.png" caption="0.3 — Component usage docs, before and after: Button and Accordion." />
-<Figure src="/work/docs-platform/fig-0-4.png" caption="0.4 — Ask Ink answering a component question on the live site." />
+The result was a site people came back to. They started betting decisions on it again.
 
 ## Background
 
 ### People didn't distrust the docs quietly. They told us.
 
-"How do I use this component well to achieve the goal?" "Guidance is not the clearest." The feedback was consistent: the documentation described what components were, but not when or why to use them. Search for "dropdown" and you'd find a dozen variations. Many designers would just close the site and guess.
+"How do I use this component well to achieve the goal?" The same complaint came up over and over. The docs said what a component was, but not when or why to use it. Search for "dropdown" and you'd find a dozen variations, so many designers just closed the site and guessed.
 
-Meanwhile, Carta was scaling into an ERP for private capital, a company-wide rebrand was reshaping the visual foundations, and a new kind of reader had arrived. Ask Ink, Claude Code, and Figma Make were consuming the same pages, and ambiguity a designer can shrug off, an agent will confidently misread.
+Why did that ambiguity suddenly become dangerous? Because the second reader couldn't shrug it off.
 
-<Figure src="/work/docs-platform/fig-1-0.png" caption="1.0 — What users told us about the docs." />
+A designer who guesses wrong ships an inconsistency. Review usually catches it, and when it doesn't, the damage stays small. An agent behaves differently. It reads the same ambiguous page and commits instead of guessing.
 
-<Challenge>Turn a sprawling, distrusted docs site into one source of truth that reduces ambiguity for every reader it has, human or machine.</Challenge>
+It generates output at full confidence and full speed, and every tool downstream inherits the error. Once Ask Ink, Claude Code, and Figma Make were all reading these pages, the ambiguity stopped being a housekeeping problem. It became a real risk to the product.
+
+<figure className="mt-12 md:col-span-full">
+  <video autoPlay muted loop playsInline className="w-full h-auto">
+    <source src="/work/docs-platform/ink_before_alpha.mov" type='video/quicktime' />
+    <source src="/work/docs-platform/ink_before_alpha.webm" type="video/webm" />
+  </video>
+  <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
+    The old site, captured May 2025. Still live at <a href="https://ink-old.carta.com" target="_blank" rel="noopener noreferrer" className="link text-fg inline-flex items-center gap-1">ink-old.carta.com <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+  </figcaption>
+</figure>
+
+<Figure src="/work/docs-platform/fig-1-0.svg" caption="What users told us about the docs." />
 
 ## Challenges
 
-<Eyebrow>Challenges</Eyebrow>
+Five problems, one root cause: ambiguity, and it degraded both audiences at once.
 
-#### Dev-centric documentation.
+#### 1. Dev-centric documentation.
 
 The site was organized around technical implementation, which alienated the designers and PMs it was supposed to serve.
 
-#### Decision paralysis at 186 components.
+#### 2. Decision paralysis at 186 components.
 
-Too many near-duplicates meant designers couldn't tell which one to use, so many stopped asking.
+Too many near-duplicates meant designers couldn't tell which one to use, so many stopped asking. For a machine, near-duplicates are worse than confusing; they are contradictory source data.
 
-#### 330 pages of fragmented content.
+#### 3. 330 pages of fragmented content.
 
 Much of it incomplete, outdated, or contradictory. Trust had eroded page by page.
 
-#### No structure for machines.
+#### 4. No structure for machines.
 
 AI tools were reading unstructured prose and producing inconsistent output from it.
 
-#### Three siloed systems.
+#### 5. Three siloed systems.
 
 Product, Brand, and Web each held their own libraries and their own version of the truth.
 
@@ -70,77 +77,102 @@ Product, Brand, and Web each held their own libraries and their own version of t
 
 ### You can't document your way out of too many components.
 
-The library held 186 components, many of them near-duplicates that existed because teams had built their own almost-correct versions over the years. Documenting all of them well would have meant documenting the mess in higher fidelity.
+The library held 186 components, and many were near-duplicates. Over the years, teams had built their own almost-correct versions, and every one of them stayed. Documenting all of them well would only have documented the mess in higher fidelity. Worse, it would have fed that mess straight to the AI.
 
-So consolidation came first. I ran cross-functional workshops with designers and engineers to audit every component: which were actually used, which were duplicates, which could merge into flexible systems. A dozen dropdown variations became one dropdown with clear variants. Teams had to let go of their versions, and that was uncomfortable, and it was non-negotiable.
+So consolidation came first. Clean the data, then structure it. I ran workshops with designers and engineers. We audited every component to see which were actually used, which were duplicates, and which could merge into flexible systems. I collapsed a dozen dropdown variations into one dropdown with clear variants.
+
+This asked a lot of the teams. They had to give up the specific components they had built and come to rely on, and that was uncomfortable. It was also non-negotiable.
 
 #### The call I made: if a component couldn't articulate a clear, differentiated use case, it was cut or merged. No exceptions.
 
-186 components became 62. Designers could find what they needed without drowning in options.
+If a component can't explain what it's for, no one can document it clearly, not for a designer and not for a machine.
 
-<Figure src="/work/docs-platform/fig-2-0.png" caption="2.0 — A dozen dropdowns become one." />
-<Figure src="/work/docs-platform/fig-2-1.png" caption="2.1 — 186 to 62 components. 330 to 125 pages." />
+In the end, 186 components became 64. Designers could finally find what they needed without drowning in options. And every component that remained meant exactly one thing.
+
+<Figure src="/work/docs-platform/fig-2-0.svg" caption="A dozen dropdowns become one." />
+<Figure src="/work/docs-platform/fig-2-1.svg" caption="186 components to 64." />
+<Figure src="/work/docs-platform/fig-2-2.svg" caption="330 pages to 125." />
 
 ## Architecture
 
 ### The old categories described how engineers think. The new ones describe intent.
 
-The site was organized by technical implementation: categories like Accessory, Formatter, and Hooks that made perfect sense to the people who built the system and lost everyone else. I rebuilt the architecture around what someone is trying to do: Buttons, Containers, Inputs, Data and Tables, Indicators, Messaging, Navigation.
+So why was the site organized around Accessory, Formatter, and Hooks in the first place? Because engineers built it, and those names describe the code. They made perfect sense to the people who built the system, and they lost everyone else.
 
-I had to push back on engineers who wanted to preserve the technical taxonomy. The goal was clarity for every user, not just one group.
+The new categories didn't come from taste. I ran working sessions with designers and engineers from the product teams. We grouped every surviving component into candidate categories, argued the placements, and kept only the groupings people could navigate without help.
 
-<Figure src="/work/docs-platform/fig-3-0.png" caption="3.0 — The IA, before and after." />
+Some placements took real debate. Hooks alone nearly moved twice, because it hides inside Developer Resources unless you know to look there. We shipped it there anyway once the alternatives tested worse.
+
+<Figure src="/work/docs-platform/fig-3-0.svg" caption="The working sessions where the categories were argued into shape." />
+<Figure src="/work/docs-platform/fig-3-0b.svg" />
+
+I rebuilt the structure around what someone is actually trying to do. The new categories are Buttons, Containers, Inputs, Data and Tables, Indicators, Messaging, and Navigation.
+
+The new names do double duty. A machine can read them too. Buttons means something to a designer, a PM, and a language model, while Formatter means something only inside the repo. The same names that helped people navigate gave the machines something solid to reason with.
+
+Some engineers wanted to keep the technical taxonomy, and I pushed back. The goal was clarity for every reader, not just one group.
+
+<Figure src="/work/docs-platform/fig-3-1.svg" caption="The IA at relaunch, before and after." />
+<Figure src="/work/docs-platform/fig-3-2.svg" caption="Component categories, before and after." />
 
 #### One structure, three platforms.
 
-We established parity across Figma, the docs site, and code. Foundations, components, and patterns follow the same structure everywhere, so nobody has to relearn the system when they switch contexts.
+I established parity across **Figma**, **the docs site**, and **code**. Foundations, components, and patterns follow the same structure everywhere. Nobody has to relearn the system when they switch contexts, whether they are a person or an agent.
 
 ## For Machines
 
 ### In the age of AI, documentation isn't description. It's executable logic.
 
-Ask Ink and Claude Code were producing inconsistent output because the old docs were unstructured prose. So I restructured every page to be machine-readable: explicit when-to-use and when-not-to-use sections, structured metadata, behavioral specs that removed interpretation.
+This is where the cleanup paid off. I restructured every page to be machine-readable. Each one got explicit when-to-use and when-not-to-use sections, structured metadata, and behavioral specs that left no room for interpretation.
 
-The shift, in one line. From "here's how to use this component" to "use this when this condition holds, don't use it when that one does, and here's why."
+The shift was simple to state. The docs went from "here's how to use this component" to "use this when this condition holds, don't use it when that one does, and here's why."
 
-It felt risky to write docs that read like specs. But the payoff was immediate: Ask Ink now answers "which button for a destructive action?" with precision, and Claude Code generates correct, on-brand implementations. The cleaner the docs, the smarter the tools.
+Writing docs that read like specs felt risky. The payoff came quickly. Ask Ink now answers "Is Dropdown the right component here, or should this be Select?" with precision. Claude Code generates correct, on-brand implementations. Cleaner docs make the tools smarter, and the live site proved it.
 
-<Figure src="/work/docs-platform/fig-4-0.png" caption="4.0 — A usage page, before and after restructuring." />
+<Figure src="/work/docs-platform/fig-0-4.svg" caption="Ask Ink answering from the restructured docs. The Do and Don't guidance is pulled straight from the component's usage page." />
+<Figure src="/work/docs-platform/fig-4-0.svg" caption="A usage page, before and after restructuring." />
 
-#### Then we rewrote everything.
+#### Then I rewrote everything.
 
-I built a content audit tracking every single page: consolidated the redundant ones, rewrote the incomplete ones, removed the outdated ones, and filled the gaps. Every one of the 62 components got complete, consistent usage documentation. Painstaking, and the whole point.
+I audited every single page. I consolidated the redundant ones, rewrote the incomplete ones, removed the outdated ones, and filled the gaps. Every one of the 64 components ended up with complete, consistent usage documentation. Painstaking, and the whole point.
+
+<Figure src="/work/docs-platform/fig-4-2.svg" caption="The audit: every one of the 330 pages tracked through consolidate, rewrite, or kill." />
 
 ## One Foundation
 
 ### Three systems, one set of primitives.
 
-Carta historically ran three separate systems: Product, Brand, and Web, each with its own libraries and teams. I repositioned Ink to sit above all three, providing shared foundations through primitive tokens for color, typography, spacing, radii, layout, and elevation. Everything now branches from the same primitives.
+For years, Carta ran three separate systems. Product, Brand, and Web each had its own libraries and its own team.
 
-Carta has one cohesive voice everywhere users see us: product, marketing site, and brand collateral.
+I moved Ink to sit above all three. It now provides shared foundations through primitive tokens for color, typography, spacing, radii, layout, and elevation. Everything branches from the same primitives.
 
-<Figure src="/work/docs-platform/fig-5-0.png" caption="5.0 — Ink above three pillars, connected by primitive tokens." />
+Now Carta has one cohesive voice everywhere users see us, across the product, the marketing site, and brand collateral. Every foundational question has exactly one answer. That is what a source of truth means.
+
+<Figure src="/work/docs-platform/fig-5-0.svg" caption="Before: Product, Brand, and Web, three separate systems." />
+<Figure src="/work/docs-platform/fig-5-0b.svg" caption="After: three systems become one. Brand and Web didn't federate with Ink; they became Ink, sharing one set of primitives." />
 
 ## Impact
 
 ### People came back.
 
-The site now sees 150 to 300 weekly active users across design and engineering. Search succeeds 70 to 85% of the time. Feedback gets resolved within 7 days, 80% of the time, which is its own trust signal: the docs are maintained, so people keep betting on them.
+The number that matters most is how quickly feedback gets answered. Feedback gets resolved within 7 days, 80% of the time, and that loop is why people keep betting decisions on the docs. The site now sees 150 to 300 weekly active users across design and engineering. Search succeeds 70 to 85% of the time.
 
-Teams stopped second-guessing and started shipping faster. And the structured docs became the foundation the AI ecosystem work was built on.
+Designers stopped guessing. The docs also held up when the AI started reading them. The structured pages became the foundation the entire AI ecosystem work was built on. Ask Ink is only as good as those pages.
 
 ## Reflections
 
+#### The best AI strategy was a content strategy.
+
+Everyone wanted to build the assistant. The real value was in cleaning the data it would read. That job is unglamorous, and it decides whether the AI helps or confidently misleads.
+
 #### Consolidate before you document.
 
-Writing better docs for 186 components would have polished the confusion. Cutting to 62 made clarity possible.
+Writing better docs for 186 components would only have polished the confusion. Cutting to 64 is what made clarity possible.
 
 #### Name things for the reader, not the builder.
 
-The old categories were accurate and useless. The new ones are how adoption actually starts.
+The old categories were accurate and useless. The new ones are how adoption actually starts, for both kinds of reader.
 
 #### Trust is the metric that matters.
 
-Coverage and freshness are proxies. The real question is whether someone bets a decision on the page, and whether their feedback gets answered fast enough to keep them betting.
-
-<Closing>Design systems are not about pixels. They're about behavior, trust, and flow.</Closing>
+Coverage and freshness are proxies. The real question is whether someone bets a decision on the page. The other is whether their feedback gets answered fast enough to keep them betting.

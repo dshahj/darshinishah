@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 const THEMES = [
   { id: "theme--16", bg: "rgb(255 255 255)", label: "White"      },
-  { id: "theme--07", bg: "rgb(157 68 51)",   label: "Terracotta" },
   { id: "theme--02", bg: "rgb(24 41 56)",    label: "Blue"       },
   { id: "theme--03", bg: "rgb(46 50 72)",    label: "Purple"     },
   { id: "theme--00", bg: "rgb(0 0 0)",       label: "Black"      },

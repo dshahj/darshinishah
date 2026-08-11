@@ -115,7 +115,7 @@ export default async function WritingPage({ params }: Props) {
               >
                 <Heading
                   level={1}
-                  className="text-fg transition-opacity group-hover:opacity-60"
+                  className="text-fg transition-opacity opacity-80 group-hover:opacity-100"
                 >
                   {firstCaseStudy.name} →
                 </Heading>

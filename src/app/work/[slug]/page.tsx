@@ -60,6 +60,15 @@ export default async function WorkPage({ params }: Props) {
   const heroIsVideo = /\.(mp4|webm|mov|m4v)$/i.test(meta.hero ?? "");
   const heroDark = meta.hero?.replace(/(\.[a-zA-Z0-9]+)$/, "-dark$1");
   const heroHasDark = !heroIsVideo && !!heroDark && publicFileExists(heroDark);
+  // Safari HEVC-alpha sibling ("<name>.mov"), offered before the WebM/MP4.
+  const heroMov = meta.hero?.replace(/\.(webm|mp4|m4v)$/i, ".mov");
+  const heroHasMov =
+    heroIsVideo && !!heroMov && heroMov !== meta.hero && publicFileExists(heroMov);
+  const heroVideoType = /\.webm$/i.test(meta.hero ?? "")
+    ? "video/webm"
+    : /\.(mp4|m4v)$/i.test(meta.hero ?? "")
+      ? "video/mp4"
+      : undefined;
 
   return (
     <>
@@ -74,15 +83,13 @@ export default async function WorkPage({ params }: Props) {
         <div className="grid grid-cols-1 px-4 py-[80px] md:grid-cols-12 md:gap-[20px] md:px-[40px] md:py-[120px]">
           <div className="col-span-full md:col-start-2 md:col-span-10">
             {publicFileExists(meta.hero) ? (
-              /\.(mp4|webm|mov|m4v)$/i.test(meta.hero ?? "") ? (
-                <video
-                  src={meta.hero}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-auto"
-                />
+              heroIsVideo ? (
+                <video autoPlay muted loop playsInline className="w-full h-auto">
+                  {heroHasMov && (
+                    <source src={heroMov} type="video/quicktime" />
+                  )}
+                  <source src={meta.hero} type={heroVideoType} />
+                </video>
               ) : heroHasDark ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,6 +121,11 @@ export default async function WorkPage({ params }: Props) {
             ) : (
               <div className="w-full aspect-video bg-surface" />
             )}
+            {meta.heroCaption && (
+              <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
+                {meta.heroCaption}
+              </figcaption>
+            )}
           </div>
         </div>
 
@@ -136,6 +148,22 @@ export default async function WorkPage({ params }: Props) {
               {meta.subtitle && (
                 <Body size="lg" className="text-muted mt-6 md:col-span-6">
                   {meta.subtitle}
+                  {meta.liveUrl && (
+                    <>
+                      {" "}
+                      <a
+                        href={meta.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link text-fg inline-flex items-center gap-1"
+                      >
+                        {meta.liveUrl.replace(/^https?:\/\//, "")}
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                          <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </a>
+                    </>
+                  )}
                 </Body>
               )}
 
@@ -179,7 +207,7 @@ export default async function WorkPage({ params }: Props) {
                 </p>
                 <Heading
                   level={1}
-                  className="text-fg transition-opacity group-hover:opacity-60"
+                  className="text-fg transition-opacity opacity-80 group-hover:opacity-100"
                 >
                   {next.name}
                 </Heading>
