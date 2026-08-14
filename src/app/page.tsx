@@ -84,7 +84,7 @@ export default function Home() {
                 Design systems for machines that design
               </Heading>
               <Body className="text-muted md:col-span-6">
-                AI tools now consume the same design system your team does, and
+                AI tools now read the same design system your team does, and
                 they don&apos;t interpret ambiguity generously. Six layers of
                 what an agentic design system needs, from what we shipped at
                 Carta to what doesn&apos;t exist yet.
@@ -109,13 +109,11 @@ export default function Home() {
               These are my core values, in that order, because each one makes the
               next possible. I came to them through architecture, and it&apos;s why
               I work on systems. In the buildings I love, the structure isn&apos;t
-              hidden behind the beauty. The structure is the beauty. The grid is
-              beautiful. I build product the same way. Find the one logic that runs
-              through everything, make it earn its place in what people ship, and
-              sweat the details nobody will ever see. Do that, and the beauty takes
-              care of itself. It&apos;s also why I love this work. A system done
-              right makes everyone who builds on it better, people and machines
-              alike.
+              hidden behind the beauty. The structure is the beauty. I build
+              product the same way. Find the one logic that runs through
+              everything, make it earn its place in what people ship, and sweat
+              the details nobody will ever see. A system done right makes everyone
+              who builds on it better, people and machines alike.
             </Body>
           </div>
         </Section>

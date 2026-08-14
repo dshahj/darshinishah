@@ -30,7 +30,10 @@ export function WorkGrid() {
   return (
     <>
       {WORK_TILES.map((tile) => {
-        const media = tileMedia(tile.slug);
+        const media =
+          tile.tileImage && publicFileExists(tile.tileImage)
+            ? tile.tileImage
+            : tileMedia(tile.slug);
         // Dark variant ("<name>-dark.<ext>"), swapped by the .fig-* CSS.
         const darkMedia =
           media && !isVideo(media)

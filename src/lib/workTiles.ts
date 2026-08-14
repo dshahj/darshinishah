@@ -8,6 +8,9 @@ export interface WorkTile {
   name: string;
   year: string;
   claim: string;
+  /** Explicit grid-tile image, when it differs from the case study hero
+      (e.g. a hero that is an interactive demo rather than an image). */
+  tileImage?: string;
 }
 
 export const WORK_TILES: WorkTile[] = [
@@ -28,11 +31,12 @@ export const WORK_TILES: WorkTile[] = [
     name: "Token Architecture & Dark Mode",
     year: "2024",
     claim: "Rebuilding Ink's token architecture into scalable semantic foundations.",
+    tileImage: "/work/dark-mode-tokens/herotile-finalinkcaptable-dark.svg",
   },
   {
     slug: "adaptive-insights",
-    name: "Adaptive Insights & Acquisitions Playbook",
+    name: "Scaling Canvas & the Acquisitions Playbook",
     year: "2018–2024",
-    claim: "Integrating a $1.55B acquisition into Workday's platform, then codifying the playbook.",
+    claim: "Growing Workday's design system to 150+ designers, then proving it against a $1.55B acquisition.",
   },
 ];

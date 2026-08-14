@@ -26,6 +26,11 @@ export interface WorkMeta {
   liveUrl?: string;
   /** Path under /public, e.g. "/work/ink-ai-ecosystem/hero.png". */
   hero?: string;
+  /** A live embedded demo used as the hero (desktop only). */
+  heroDemo?: string;
+  /** Static poster for a demo hero: shown while the iframe loads and, below the
+      tablet width, in place of it (mobile never loads the embed). */
+  heroPoster?: string;
   /** Optional caption shown beneath the hero. */
   heroCaption?: string;
   /** Lower numbers sort first in the work grid. */

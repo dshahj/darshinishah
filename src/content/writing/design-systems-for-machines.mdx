@@ -1,103 +1,103 @@
 ---
 title: "Design systems for machines that design"
 date: "2026-08-04"
-excerpt: "AI tools now consume the same design system your team does, and they don't interpret ambiguity generously. Six layers of what an agentic design system needs, from what we shipped at Carta to what doesn't exist yet."
+excerpt: "AI tools now read the same design system your team does, and they don't interpret ambiguity generously. Six layers of what an agentic design system needs, from what we shipped at Carta to what doesn't exist yet."
 ---
 
-Design systems were built for one audience: the people who make products. Designers, engineers, PMs. Every component page, every usage guideline, every do-and-don't table assumes a human on the other end. That human reads the guidance, interprets it generously, and fills the gaps with judgment.
+For twenty years, a design system had one kind of user: a person. A designer opened the Figma library. An engineer read the docs.
 
-That audience just doubled. AI tools now generate a meaningful share of production UI, and they consume the same system the humans do. But they don't read it the way humans do. They parse it. They don't interpret ambiguity generously; they resolve it confidently and wrong. A sentence like "use sparingly" means something to a designer. To a model, it means nothing at all.
+When the docs were vague, the person filled the gap. A sentence like "use sparingly" worked because somebody decided what sparingly meant.
 
-Design systems have always been ambiguous. It never mattered, because a human filled every gap with judgment. That judgment was free labor. It just stopped being free. A system machines build from has to say exactly what it means. The rest of this piece is what "exactly" costs.
+Last year, my design system got a second user. It doesn't read that way.
 
-A fair objection: most systems don't have this problem yet, so building for machines is premature. True. But at Carta, generation arrived bottom-up and unannounced. By the time we saw it, teams were already shipping around the system. Find out where your system stands before that happens.
+By mid-2025, engineers at Carta were generating UI with Claude Code. Designers were prototyping in Figma Make. Product managers were building flows with tools that had never opened our documentation site and never would.
 
-I spent the last year rebuilding Ink, Carta's design system, for this second user. Some of what an agentic design system needs, we built and shipped. Some of it, nobody has built yet. Here is the full anatomy as I understand it: six layers, from the ones that exist to the ones that don't.
+All of them were building with Ink, our design system, and none of them were reading it. The machines were. And a machine doesn't interpret ambiguity generously; it resolves it confidently and wrong.
 
-<Figure src="/writing/design-systems-for-machines/six-layer-stack.svg" alt="The six layers of an agentic design system" caption="The six layers: four shipped, one open gap, one emerging." cols="8" />
+Design systems have always been ambiguous. It never mattered, because a human filled every gap with judgment.
 
-## Layer one: foundations machines can actually use | Foundations
+That judgment was free labor. It just stopped being free. A system machines build from has to say exactly what it means.
 
-Everything starts with semantic structure. Not "here are our colors" but tokens whose names carry meaning. A background token knows it's a background, and a destructive-action color knows what it's for.
+A fair objection: most systems don't have this problem yet, so building for machines is premature. True.
 
-This layer usually exists already, half-accidentally, because we built semantic tokens for theming and maintainability. That's the good news: the foundation most systems laid for dark mode turns out to be the foundation agents need too. At Carta, I rebuilt Ink's token semantics in mid-2025, for theming and maintainability. Within months, that layer was the raw material the AI work stood on. We didn't plan that. We got lucky, and I'd rather you plan it.
+But at Carta, generation arrived bottom-up and unannounced. By the time we saw it, teams were already shipping around the system. Find out where your system stands before that happens.
 
-Here is the test for this layer. Could a machine, given only your tokens and their names, make a defensible guess about where each one belongs? If your names are gray-700 and blue-500, the answer is no.
+I spent the last year rebuilding Ink for that second user, with a team of three designers serving seven product teams. Six layers follow, from the ones that exist to the ones that don't.
 
-## Layer two: instructions, in the form of rules and examples | Instructions
+## Layer one: tokens that mean something | Tokens
 
-Raw material isn't enough. Something has to tell the model how to use it.
+Ask yourself what a machine learns from gray-700. A shade. Nothing else. Now ask what it learns from text-subtle. A role. Where it belongs, what it sits on, what it should never do.
 
-We built this as skills: structured instruction files that load alongside a request. They tell the tool which tokens and components to use, which rules apply, and what to avoid. The naive version of a skill is a token list. It fails quietly.
+Our mess was specific. Ink's semantic tier existed on paper, but nothing enforced it. Some components routed through semantic tokens. Others hard-coded the same hex the token pointed to, so everything looked identical and only one of them could ever theme. A few used colors that weren't Ink's at all.
 
-Our early versions produced UI that looked right and was structurally wrong. It had hard-coded values where semantic tokens belonged, the kind of error that breaks theming six months later without anyone noticing. The versions that worked encoded rules: use this when, never use this for, here's why.
+I started cleaning the color semantics in 2025, before there was a project. When dark mode became the project in early 2026, that same layer became the machine foundation. We didn't plan that. We got lucky, and I'd rather you plan it.
 
-But rules alone weren't enough either, which surprised me. Models follow examples more reliably than they follow rules. So alongside the skills we built a library of reference patterns, worked implementations the agents learn from.
+<SemanticTokenCode />
 
-The rules constrain. The patterns teach. You need both, and if you only have time for one, I'd take good examples over good rules. That inverts how we've written design system documentation for a decade.
+## Layer two: instructions, not documentation | Instructions
+
+Documentation describes. A skill instructs. The difference sounds small until a machine is the reader.
+
+A skill is a file that loads into an AI tool alongside a request. It tells the tool which tokens to use, which components, and which rules apply. I wrote ours, and I didn't write them from taste. I tested candidate structures against dozens of real prompts and kept what the model actually followed. This felt strange as a designer, and it was the most reliable design method I've ever used.
+
+One thing testing taught me early: models follow examples more reliably than they follow rules. The rules constrain. The patterns teach.
 
 <Figure src="/writing/design-systems-for-machines/skill-inputs.svg" alt="Skill input candidates, decided through testing" caption="What goes into a skill was decided by testing, not taste: five candidates, run against real prompts, one combination kept." cols="8" />
 
-## Layer three: live access instead of stale knowledge | Access
+## Layer three: a live connection, not a snapshot | Access
 
-A model's training data is a snapshot. Your design system is not. The gap between them is every deprecated component the model still confidently recommends.
+Every AI tool ships with a frozen memory of the world. Your design system changed since then. So the tool guesses, from stale training data, and guesses are exactly what a system exists to eliminate.
 
-The answer is a live connection. We built Ask Ink as an MCP server. Any AI tool can query the system directly for current tokens, components, and guidance, without relying on what it memorized months ago. When we deprecate something, the tools know at the next query, not at the next training run.
+The fix is a live interface. Engineering built Ask Ink out as Carta's MCP server. Any tool can now ask the system directly for current tokens, components, and guidance, instead of relying on what it memorized months ago.
+
+The questions it fields are real and small. Is Dropdown the right component here, or should this be Select? What are the rules for grouping buttons? It answers from the usage pages, so the guidance it gives is the guidance we wrote. The cleaner the docs, the smarter the tools.
 
 <Figure src="/writing/design-systems-for-machines/ask-ink-arch.svg" alt="Ask Ink MCP server architecture" caption="Ask Ink: any AI tool queries the system live instead of guessing from training data." cols="8" />
 
-This is the layer where the ecosystem is moving fastest. It's the one where I'd tell any design system team to start paying attention now. The protocol details will change. The requirement won't: your system needs an interface for machines, the same way it has always needed a website for people.
+{/* TODO: asset missing: capture of Ask Ink answering a component question. Renders as a labeled slot until /public/writing/design-systems-for-machines/ask-ink-capture.png lands. */}
 
-## Layer four: verification, because trust needs teeth | Verification
+<Figure src="/writing/design-systems-for-machines/ask-ink-capture.png" alt="Ask Ink answering a component question in an AI tool" caption="Ask Ink answering from the structured docs." label="3.2" cols="8" />
 
-Everything above this line is instruction. Instruction without verification is hope.
+## Layer four: verification, because instruction without verification is hope | Verification
 
-We built the first half of this layer. It's automated PR review that checks generated code for component compliance, correct token usage, and accessibility. The standard enforces itself after shipping, which matters because no design system team can inspect hundreds of generated screens a week. Ours was three designers serving seven product teams. The old quality model, a designer reviews the output, was dead on arrival at AI speed.
+This is the uncomfortable one. You can write perfect skills and still ship wrong output, because nothing checks whether the instructions held.
 
-The second half is the part I'd build next, and mostly haven't seen anywhere: evals. A standing suite of test prompts with known-correct outputs, run against every change to the skills, so you know application quality regressed before your teams do. When I built our skills, I did this manually, dozens of prompts across four tools, judging output by hand.
+I caught our version of this by hand. Early skill outputs used hard-coded color values that looked correct and would have silently broken theming down the line. I caught it because I had audited every token in the system, so I knew what correct application looked like.
 
-That was the right method and the wrong infrastructure. It should be a test suite, not an afternoon.
+That was the right method and the wrong infrastructure. It should be a test suite, not an afternoon: standing test prompts with known-correct outputs, run against every change to the skills. We shipped the manual version. The automated one is still on the list.
 
-## Layer five: feedback and versioning, the open gap | Feedback
+## Layer five: the open gap | The gap
 
 Here's where I stop describing our work and start describing the gap.
 
-An agentic design system needs to know what agents are actually generating in production. Not what the skills say, what's really shipping. Call it drift detection: telemetry on generated output, so the system team sees failure patterns before users do.
+Design systems drift. Components change, guidance ages, and today the only drift detector is a person noticing. Now the machines are generating against the system all day, so drift spreads as fast as they build.
 
-We don't have this. As far as I can tell, nobody does.
-
-It also needs versioning that machines can act on. When a component deprecates today, humans get a changelog and a migration guide. Agents get nothing; they keep generating the old thing until someone updates the skills by hand.
-
-The mature version is deprecation signals agents consume automatically, codemods for machines. This is buildable with current technology. It just hasn't been anyone's job yet.
+What would monitoring look like for a design system? Nobody has shipped it. It isn't a research problem; every piece is buildable now. It just hasn't been anyone's job yet.
 
 If you're looking for the frontier of design systems work, it's this layer.
 
-## Layer six: the experience patterns for AI itself | UX patterns
+## Layer six: the system defines behavior, not just components | Behavior
 
-The first five layers govern how AI builds with your system. The sixth governs what it builds: the interaction patterns for AI-mediated experiences themselves.
+The last layer surprised me. Once agents started building and talking inside the product, the design system's jurisdiction grew. Components weren't the failure mode. Composition was, and so was conduct.
 
-How does an agent ask a user for missing information? When does a dangerous action require double confirmation? How does generated content declare what it is? Where does an AI surface link back into the product?
+Before the patterns, every team's agent invented its own answers. One dumped a raw table where a summary belonged. Another asked for missing input as a wall of text instead of options. That's component sprawl again, one interaction at a time.
 
-These are design system questions, the same kind we've always answered for buttons and forms, applied to a new material. At Carta this meant elicitation rules, confirmation patterns for risky actions, and provenance marks on generated content.
+So agent behavior became part of the system. I wrote rules for asking a user for missing information, for confirming a risky action, and for marking content as generated. At Carta, every exchange touches real money. The system has to say how an agent behaves, or every agent decides alone.
 
-Most teams are answering these questions ad hoc, per feature, which is exactly how component chaos happened the first time. The teams that codify them early will skip a mess the rest will spend years cleaning up.
+{/* TODO: asset missing: patterns composite. /public/work/ink-ai-ecosystem/fig-5-0.svg (light + dark) is the same composite; copy it to /public/writing/design-systems-for-machines/agent-patterns.svg or repoint this src. */}
+
+<Figure src="/writing/design-systems-for-machines/agent-patterns.svg" alt="Three agent behavior patterns as shipped" caption="Three of the patterns, as shipped." label="6.1" cols="8" />
 
 ## What I'd tell a design system team starting this now | Lessons
 
-Three things, in order.
+**One. Audit your semantic layer first.** Everything else stands on it, and the machines will find every place it lies.
 
-<Eyebrow>One</Eyebrow>
+**Two. Test your instructions against real prompts.** Your taste doesn't matter to the model. Its behavior is measurable; measure it.
 
-Fix your semantic foundations first, because every other layer depends on them and none of them can compensate for gray-700.
+**Three. Build with your skeptics.** The teams moving fastest around your system are your best source of truth about what it's missing.
 
-<Eyebrow>Two</Eyebrow>
+**Four. Plan the luck.** Our token cleanup happened to precede the machines by months. Yours doesn't have to be an accident.
 
-Decide by testing, not by taste. Almost every structural question in this work has an empirical answer. That includes what goes in a skill, how guidance should be formatted, and which patterns to include. Run the options against real prompts. Keep what produces correct output. This felt strange as a designer, and it was the most reliable design method I've ever used.
+The design system role isn't shrinking. It's inverting. We used to make tools for the people who make the product. Now the system makes some real share of the product, and our job is to make it worthy of that.
 
-<Eyebrow>Three</Eyebrow>
-
-Build with your skeptics. The teams already routing around your system are not your enemies; they're your requirements document. We embedded with the teams that had shipped their own one-off AI solutions, helped them ship what they needed. We let their use cases shape the system. They became our first adopters. Enforcement would have made them our permanent opposition.
-
-The design system role isn't shrinking in the AI era. It's inverting. We used to make tools for the people who make the product. Now the system is what makes the product, some meaningful fraction of the time, and our job is to make it worthy of that. The second user doesn't read, doesn't interpret, and doesn't extend the benefit of the doubt. It does exactly what the system says.
-
-Which means the system finally has to say exactly what it means.
+The machine doesn't extend the benefit of the doubt. It builds what the system says. After twenty years of describing our intentions to people who forgave the gaps, the system finally has to say exactly what it means.

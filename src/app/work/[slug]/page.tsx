@@ -10,6 +10,7 @@ import {
 } from "@/lib/work";
 import { WORK_TILES } from "@/lib/workTiles";
 import { mdxComponents } from "@/components/work/mdxComponents";
+import { DemoEmbed as Demo } from "@/components/work/DemoEmbed";
 import { CaseStudyNav } from "@/components/work/CaseStudyNav";
 import { CaseStudyWorkLink } from "@/components/work/CaseStudyWorkLink";
 import { TopScrim } from "@/components/layout/TopScrim";
@@ -82,49 +83,64 @@ export default async function WorkPage({ params }: Props) {
             padding; shown complete on the theme background, not full-bleed. */}
         <div className="grid grid-cols-1 px-4 py-[80px] md:grid-cols-12 md:gap-[20px] md:px-[40px] md:py-[120px]">
           <div className="col-span-full md:col-start-2 md:col-span-10">
-            {publicFileExists(meta.hero) ? (
-              heroIsVideo ? (
-                <video autoPlay muted loop playsInline className="w-full h-auto">
-                  {heroHasMov && (
-                    <source src={heroMov} type="video/quicktime" />
-                  )}
-                  <source src={meta.hero} type={heroVideoType} />
-                </video>
-              ) : heroHasDark ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={meta.hero}
-                    alt={meta.title}
-                    className="fig-light w-full h-auto"
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={heroDark}
-                    alt={meta.title}
-                    className="fig-dark w-full h-auto"
-                    decoding="async"
-                  />
-                </>
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={meta.hero}
-                  alt={meta.title}
-                  className="w-full h-auto"
-                  decoding="async"
-                  fetchPriority="high"
-                />
-              )
+            {meta.heroDemo ? (
+              /* The live product as the hero. DemoEmbed handles the desktop
+                 iframe, the loading poster, and the mobile poster fallback. */
+              <Demo
+                src={meta.heroDemo}
+                title="Ink UI Kit demo"
+                heading="Interactive demo"
+                caption={meta.heroCaption}
+                poster={meta.heroPoster}
+                flush
+              />
             ) : (
-              <div className="w-full aspect-video bg-surface" />
-            )}
-            {meta.heroCaption && (
-              <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
-                {meta.heroCaption}
-              </figcaption>
+              <>
+                {publicFileExists(meta.hero) ? (
+                  heroIsVideo ? (
+                    <video autoPlay muted loop playsInline className="w-full h-auto">
+                      {heroHasMov && (
+                        <source src={heroMov} type="video/quicktime" />
+                      )}
+                      <source src={meta.hero} type={heroVideoType} />
+                    </video>
+                  ) : heroHasDark ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={meta.hero}
+                        alt={meta.title}
+                        className="fig-light w-full h-auto"
+                        decoding="async"
+                        fetchPriority="high"
+                      />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={heroDark}
+                        alt={meta.title}
+                        className="fig-dark w-full h-auto"
+                        decoding="async"
+                      />
+                    </>
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={meta.hero}
+                      alt={meta.title}
+                      className="w-full h-auto"
+                      decoding="async"
+                      fetchPriority="high"
+                    />
+                  )
+                ) : (
+                  <div className="w-full aspect-video bg-surface" />
+                )}
+                {meta.heroCaption && (
+                  <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
+                    {meta.heroCaption}
+                  </figcaption>
+                )}
+              </>
             )}
           </div>
         </div>

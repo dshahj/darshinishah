@@ -1,10 +1,12 @@
 import type { ComponentProps, ReactNode } from "react";
+import { Fragment } from "react";
 import { Heading } from "@/components/typography/Heading";
 import { Body } from "@/components/typography/Body";
 import { Caption } from "@/components/typography/Caption";
 import { slugify } from "@/lib/slug";
 import { publicFileExists, parseSectionHeading } from "@/lib/work";
 import { ZoomableFigure } from "@/components/work/ZoomableFigure";
+import { DemoEmbed as Demo } from "@/components/work/DemoEmbed";
 
 /* Flattens a React children tree to its text, so a heading's anchor id
    matches the slug the section parser computes from the raw Markdown. */
@@ -72,7 +74,13 @@ export function Figure({
   const darkSrc = src?.replace(/(\.[a-zA-Z0-9]+)$/, "-dark$1");
   const hasDark = exists && !!darkSrc && publicFileExists(darkSrc);
   const spanClass =
-    cols === "6" ? "md:col-span-6" : cols === "8" ? "md:col-span-8" : "md:col-span-full";
+    cols === "6"
+      ? "md:col-span-6"
+      : cols === "8"
+        ? "md:col-span-8"
+        : cols === "10"
+          ? "md:col-span-10"
+          : "md:col-span-full";
 
   return (
     <figure className={`mt-12 ${spanClass}`}>
@@ -92,6 +100,59 @@ export function Figure({
         <MediaSlot label={label} />
       )}
       <MediaCaption caption={displayCaption} />
+    </figure>
+  );
+}
+
+/* The semantic layer, rendered as a real code block instead of a screenshot:
+   selectable, theme-aware, and legible at any width. Content is the actual
+   theme.css definitions; syntax is hand-styled from the site's tokens (no
+   highlighter dependency). Baked-content, no-props MDX component (same pattern
+   as SurfaceMatrix, since the renderer doesn't evaluate object/array attrs). */
+export function SemanticTokenCode() {
+  // There is no monospace font in the project (only Eiko + Inter), so use the
+  // system mono stack.
+  const mono = { fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace' };
+  const cm = (t: string) => <span className="text-subtle">{t}</span>; // comment
+  const kw = (t: string) => <span className="text-fg">{t}</span>; // name / selector
+  const mu = (t: string) => <span className="text-muted">{t}</span>; // punctuation / fn
+  const hx = (t: string) => <span style={{ color: "#8BABD6" }}>{t}</span>; // hex value
+
+  const lines: ReactNode[] = [
+    <>{kw(":root")} {mu("{")}</>,
+    <>{"  "}{cm("/* one definition · both themes; names describe role, not value */")}</>,
+    <>{"  "}{kw("--ink-surface-default")}{mu(": light-dark(")}{hx("#FFFFFF")}{mu(", ")}{hx("#121212")}{mu(");")}</>,
+    <>{"  "}{kw("--ink-border-subtle")}{mu(": light-dark(")}{hx("#DEDFDF")}{mu(", ")}{hx("#2B2A2A")}{mu(");")}</>,
+    <>{"  "}{kw("--ink-text-default")}{mu(": light-dark(")}{hx("#1A1A1A")}{mu(", ")}{hx("#EDEDED")}{mu(");")}</>,
+    <>{"  "}{kw("--ink-text-subtle")}{mu(": light-dark(")}{hx("#656B6B")}{mu(", ")}{hx("#A7AAAA")}{mu(");")}</>,
+    <>{"  "}{kw("--ink-link-default")}{mu(": light-dark(")}{hx("#285DA3")}{mu(", ")}{hx("#8BABD6")}{mu(");")}</>,
+    <>{mu("}")}</>,
+    <>{" "}</>,
+    <>{kw(".card")} {mu("{")}</>,
+    <>{"  "}{kw("background")}{mu(": var(")}{kw("--ink-surface-default")}{mu(");")}</>,
+    <>{"  "}{kw("border")}{mu(": 1px solid var(")}{kw("--ink-border-subtle")}{mu(");")}</>,
+    <>{"  "}{kw("color")}{mu(": var(")}{kw("--ink-text-default")}{mu(");")}</>,
+    <>{mu("}")}</>,
+  ];
+
+  return (
+    <figure className="mt-12 md:col-span-8">
+      <div className="overflow-hidden rounded border border-border bg-surface">
+        <div className="border-b border-border px-4 py-3">
+          <span className="text-caption text-subtle">theme.css</span>
+        </div>
+        <pre className="overflow-x-auto px-4 py-4 text-[13px] leading-[1.7]" style={mono}>
+          <code>
+            {lines.map((ln, i) => (
+              <Fragment key={i}>
+                {ln}
+                {"\n"}
+              </Fragment>
+            ))}
+          </code>
+        </pre>
+      </div>
+      <MediaCaption caption="The semantic layer, in code. One definition per token; names describe role, not value, and light-dark() carries both themes." />
     </figure>
   );
 }
@@ -414,8 +475,10 @@ export const mdxComponents = {
   ),
   Figure,
   ZoomableFigure,
+  Demo,
   Matrix,
   SurfaceMatrix,
+  SemanticTokenCode,
   Video,
   Challenge,
   Closing,
