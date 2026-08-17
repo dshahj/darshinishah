@@ -14,6 +14,7 @@ import { DemoEmbed as Demo } from "@/components/work/DemoEmbed";
 import { CaseStudyNav } from "@/components/work/CaseStudyNav";
 import { CaseStudyWorkLink } from "@/components/work/CaseStudyWorkLink";
 import { TopScrim } from "@/components/layout/TopScrim";
+import { ArticleBar } from "@/components/layout/ArticleBar";
 import { Section } from "@/components/layout/Section";
 import { Heading } from "@/components/typography/Heading";
 import { Body } from "@/components/typography/Body";
@@ -77,6 +78,8 @@ export default async function WorkPage({ params }: Props) {
       <TopScrim />
       {/* Work back-link — hidden on the hero, fades in on scroll */}
       <CaseStudyWorkLink />
+      {/* Phone: back-link always pinned, sections behind the hamburger */}
+      <ArticleBar backHref="/#work" backLabel="Work" sections={sections} />
 
       <main data-slug={slug}>
         {/* Hero — 10 cols, centered horizontally, with generous top/bottom
@@ -218,14 +221,14 @@ export default async function WorkPage({ params }: Props) {
                 href={`/work/${next.slug}`}
                 className="group block col-span-full md:col-start-3 md:col-span-10"
               >
-                <p className="text-caption uppercase tracking-[0.08em] text-subtle mb-4">
+                <p className="text-caption capitalize text-subtle mb-4">
                   Next case study
                 </p>
                 <Heading
                   level={1}
-                  className="text-fg transition-opacity opacity-80 group-hover:opacity-100"
+                  className="text-fg"
                 >
-                  {next.name}
+                  <span className="link-draw">{next.name}</span>
                 </Heading>
               </Link>
             </div>

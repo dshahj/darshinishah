@@ -46,10 +46,10 @@ export default function WritingIndex() {
                   <Link
                     key={a.slug}
                     href={`/writing/${a.slug}`}
-                    className="group block transition-opacity opacity-80 hover:opacity-100"
+                    className="group block"
                   >
                     <Heading level={2} className="mb-1 text-fg">
-                      {a.title}
+                      <span className="link-draw">{a.title}</span>
                     </Heading>
                     <Caption as="p" className="text-muted mb-3">
                       {formatWritingDate(a.date)}

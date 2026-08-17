@@ -56,14 +56,14 @@
 }
 
 @utility text-body-sm {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   font-family: var(--font-inter);
   font-weight: 400;
 }
 
 @utility text-body {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
   font-family: var(--font-inter);
   font-weight: 400;
@@ -268,4 +268,24 @@
 .fig-dark { display: block; }
 body.theme--16 .fig-light { display: block; }
 body.theme--16 .fig-dark { display: none; }
+
+/* Tile hover: the title underlines with the same draw as .link, triggered from
+   the tile wrapper rather than the text itself, so hovering anywhere on the
+   tile runs it. Media stays at full opacity throughout — dimming the work at
+   rest read weakly on the white theme. */
+.link-draw {
+  background-image:
+    linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  padding-bottom: 3px;
+  transition: background-size 0.4s cubic-bezier(0.33, 0, 0.1, 1);
+}
+/* Fires from an enclosing .group (tiles, next-item blocks) or on its own when
+   the link stands alone. */
+.group:hover .link-draw,
+.link-draw:hover {
+  background-size: 100% 1px;
+}
 

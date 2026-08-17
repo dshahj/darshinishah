@@ -1,0 +1,100 @@
+---
+title: "Advent of AI"
+date: "2026-08-06"
+excerpt: "Three things AI changed about design at Carta: how the work gets done, what the design system has to be, and what we're designing."
+related: "ink-ai-ecosystem"
+---
+
+By mid-2025, AI tools were part of how product got built at Carta. Engineers were generating UI with Claude Code. Designers were prototyping in Figma Make. Product managers were building flows with tools they'd found themselves. None of it came from a plan. Teams picked the tools up because they were fast.
+
+I'm the staff designer on Ink, Carta's design system, on a team of three serving seven product teams.
+
+My first instinct was to treat this as a quality problem. Review the output, catch what's off-brand, hold the line. That instinct was wrong, and the numbers are why: three designers cannot review what seven teams can generate.
+
+Getting past that took a year, and what I found was three separate changes that had arrived at the same time. AI changed the process, meaning how design work actually gets done. It changed the system, meaning what Ink has to be for machines to build with it. And it changed the product, meaning what we're designing in the first place.
+
+They look like one problem from a distance. They need different answers.
+
+## One: AI in the process | Design process
+
+The first change was to my own practice, and it was the one I expected least.
+
+I wrote 95% of the dark mode production implementation in Claude Code. Token definitions, component updates, the theme resolution work, opened as PRs and merged after engineering review. That wasn't a prototype handed to engineering to rebuild. It was the migration itself.
+
+The reason that matters isn't the percentage. It's that the person who defined the semantics was the person who found out where they broke, in the codebase, at the point of failure, instead of hearing about it secondhand three sprints later. Every place my token architecture was wrong, I found by trying to use it.
+
+The second shift was how I decided things. Almost every structural question in this work has an answer you can measure, so I stopped arguing from taste and started running options against real prompts. What goes into a skill. How guidance should be formatted. Which patterns to include. I kept what produced correct output. It felt wrong as a designer. It was also the most reliable method I found.
+
+The third was that the work stopped being solitary. Nobody knew anything yet, and findings were scattered across office hours, channels, and one-off experiments. So we ran weekly office hours and lunch-and-learns where teams shared what they were finding. I kept a template that updated as findings came in and workshopped constantly with engineering. The value wasn't in having answers first. It was in turning everyone's answers into a system before they evaporated.
+
+## Two: AI in the system | Design system
+
+The second change was to Ink itself, and it's the one I've written about at most length.
+
+Design systems have always been ambiguous, and it never mattered, because a human filled every gap with judgment. A machine can't. It doesn't pause at a vague sentence; it picks something and ships. Once tools were generating production UI against Ink, every place the system was vague became a place it was wrong.
+
+So the system had to be rebuilt to say exactly what it means. Semantic tokens instead of names that describe appearance. Documentation restructured into rules rather than descriptions. Skills that load into the tools directly. A live connection through MCP so nothing runs on stale training data. And verification that checks the output after the code is written, because instruction without verification is hope.
+
+That rebuild is a long story on its own, and I've told it separately in [Design systems for machines](/writing/design-systems-for-machines), layer by layer, including the layer nobody has built yet.
+
+## Three: AI in the product | Product patterns
+
+The third change is the one I still find most interesting, because it isn't about infrastructure at all.
+
+Once agents started answering users inside the product, the design system's jurisdiction grew. So what does a design system say about an agent? Three things, it turns out, and every team needed all three. A design system tells you what a button is. It has nothing to say about how an agent should behave when it doesn't have what it needs from you.
+
+Every team building an AI feature hit the same three questions at once. How should this thing behave? Where does it live on the page? And what form should it take at all? Each team was answering separately, per feature. That's the same road component sprawl took the first time.
+
+#### How should it behave.
+
+Component documentation says nothing about whether an agent explains its reasoning before the answer or after, or how a generated number should be formatted so a user can scan a column of them.
+
+So I wrote agent UX patterns, documented in the same grammar as component docs. Each one defines what differs from default agent behavior on a given surface, and shows the failure it prevents. They cover typography and text formatting for agent responses, writing style, and tables.
+
+What they mostly encode is restraint. Sentence case. Tabular numerals. No filler. No analysis the user didn't ask for.
+
+<Figure src="/work/ink-ai-ecosystem/fig-5-0.svg" alt="Three agent behavior patterns as shipped" caption="Three patterns, excerpted. Each defines what differs from default agent behavior, per surface: terminal and desktop." label="3.1" cols="8" />
+
+The patterns ship inside the skills themselves, so any tool that loads a skill inherits the behavioral rules with it. Nobody has to remember to apply them. I tested them the way I tested the skills, running the same prompt with and without them across real workflows, and kept what measurably improved the output.
+
+#### Where does it live.
+
+Behavior settles what an agent says. It doesn't settle where the agent appears, and that turned out to be a separate argument every time.
+
+So I defined the four placements agentic UI can take in Carta's product. In-line action, contextual assistance, side panel, and full-page workflow. Each one carries rules for when it applies.
+
+<Figure src="/work/ink-ai-ecosystem/fig-5-2.svg" alt="Four placements for agentic UI" caption="Four placements for agentic UI, from in-line action to full-page workflow." label="3.2" cols="8" />
+
+#### What form should it take.
+
+This was the one every team asked first and nobody could answer. AI-generated Carta experiences can take five forms: persistent dashboards, temporary browser views, static documents, inline chat widgets, and embedded MCP apps.
+
+They differ in what persists, what can be shared, and what can read or write Carta data. Those differences matter enormously and they aren't visible from a mockup, which is why teams kept debating the same thing from scratch, project by project.
+
+I mapped all five into a comparison matrix covering persistence, versioning, sharability, data access, and placement, then wrote rendering rules for each.
+
+<SurfaceMatrix />
+
+Then I turned it into a decision tree. It asks who this is for, what data it touches, and whether it needs to outlive the session.
+
+<Figure src="/work/ink-ai-ecosystem/fig-4-1.svg" alt="The format decision tree" caption="The decision tree." label="3.3" cols="8" />
+
+The part I'd defend hardest is that the tree names the cases where no format holds our quality bar, and the answer is don't ship.
+
+#### The surfaces we don't own.
+
+Carta data doesn't only render in Carta's product anymore. It shows up inside Claude conversations and third-party agents, on surfaces we don't own and can't style.
+
+I decided Ink's role there deliberately. It provides the primitives that keep Carta data legible and correct, and it stops there. It doesn't force full branding onto someone else's surface. Forcing full branding onto surfaces we don't own gets Ink blocked. Clean primitives get it adopted.
+
+## Where the work keeps going | What's next
+
+If you'd asked me at the start which of the three mattered most, I'd have said the system. It's the biggest piece of work and the one with the most to show for it.
+
+But the system is finite. You clean the tokens, you rewrite the docs, you ship the skills, and the foundation holds. The product isn't. Every new AI feature asks the behavior question again.
+
+Component sprawl happened because a hundred people made a hundred reasonable local decisions and nobody wrote down which one was right. Agent sprawl starts the same way, one interaction at a time.
+
+Which is what the first two changes are for. Fixing the process and the system is what lets you answer the third one once, in a place the tools actually read, instead of answering it again in every feature.
+
+Nobody rolled out the agents either. The difference is that this time we could see it happening, and we wrote the answers down before there were a hundred of them.

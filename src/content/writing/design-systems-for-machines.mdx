@@ -1,32 +1,33 @@
 ---
-title: "Design systems for machines that design"
-date: "2026-08-04"
-excerpt: "AI tools now read the same design system your team does, and they don't interpret ambiguity generously. Six layers of what an agentic design system needs, from what we shipped at Carta to what doesn't exist yet."
+title: "Design systems for machines"
+date: "2026-02-11"
+excerpt: "Machines read your design system now, and they don't interpret ambiguity. Six layers of what it takes to build one they can work from."
+related: "ink-ai-ecosystem"
 ---
 
 For twenty years, a design system had one kind of user: a person. A designer opened the Figma library. An engineer read the docs.
 
 When the docs were vague, the person filled the gap. A sentence like "use sparingly" worked because somebody decided what sparingly meant.
 
-Last year, my design system got a second user. It doesn't read that way.
+Last year, Carta's design system got a second user. It doesn't read that way.
 
 By mid-2025, engineers at Carta were generating UI with Claude Code. Designers were prototyping in Figma Make. Product managers were building flows with tools that had never opened our documentation site and never would.
 
-All of them were building with Ink, our design system, and none of them were reading it. The machines were. And a machine doesn't interpret ambiguity generously; it resolves it confidently and wrong.
+All of them were building with Ink, Carta's design system, and none of them were reading it. The machines were. And a machine doesn't interpret ambiguity generously; it resolves it confidently and wrong.
 
 Design systems have always been ambiguous. It never mattered, because a human filled every gap with judgment.
 
-That judgment was free labor. It just stopped being free. A system machines build from has to say exactly what it means.
+That judgment was free labor, and it just stopped being free. A machine can't infer what we left unsaid. It doesn't pause at a vague sentence; it picks something and ships.
 
-A fair objection: most systems don't have this problem yet, so building for machines is premature. True.
+At Carta that had consequences. Generation arrived bottom-up and unannounced, and by the time we saw it, teams were already shipping off-brand UI into cap tables and fund administration, where customers move millions of dollars.
 
-But at Carta, generation arrived bottom-up and unannounced. By the time we saw it, teams were already shipping around the system. Find out where your system stands before that happens.
+Fixing it meant rethinking what a design system is. Not a reference that people consult and interpret, but a system precise enough for a machine to execute. I spent the last year rebuilding Ink on that premise.
 
-I spent the last year rebuilding Ink for that second user, with a team of three designers serving seven product teams. Six layers follow, from the ones that exist to the ones that don't.
+What follows is the six layers we ended up with, in the order they have to exist, because each one depends on the one beneath it. Four we shipped. Verification is half-built. The sixth is a gap nobody has filled, including us.
 
 ## Layer one: tokens that mean something | Tokens
 
-Ask yourself what a machine learns from gray-700. A shade. Nothing else. Now ask what it learns from text-subtle. A role. Where it belongs, what it sits on, what it should never do.
+A machine reading gray-700 learns a shade, and nothing else. A machine reading text-subtle learns a role: where it belongs, what it sits on, what it should never do.
 
 Our mess was specific. Ink's semantic tier existed on paper, but nothing enforced it. Some components routed through semantic tokens. Others hard-coded the same hex the token pointed to, so everything looked identical and only one of them could ever theme. A few used colors that weren't Ink's at all.
 
@@ -34,69 +35,77 @@ I started cleaning the color semantics in 2025, before there was a project. When
 
 <SemanticTokenCode />
 
-## Layer two: instructions, not documentation | Instructions
+## Layer two: documentation as executable logic | Documentation
 
-Documentation describes. A skill instructs. The difference sounds small until a machine is the reader.
+Tokens give a machine the vocabulary. They say nothing about when to reach for a component, or when to leave it alone.
 
-A skill is a file that loads into an AI tool alongside a request. It tells the tool which tokens to use, which components, and which rules apply. I wrote ours, and I didn't write them from taste. I tested candidate structures against dozens of real prompts and kept what the model actually followed. This felt strange as a designer, and it was the most reliable design method I've ever used.
+Ink's documentation was 330 pages describing 186 components, organised the way the people who built it thought about it. Designers told us plainly that they worried they were using components incorrectly. Then we started building Ask Ink on top of those same pages, and an assistant is only as good as the corpus it reads. 330 contradictory pages would have produced confident nonsense.
 
-One thing testing taught me early: models follow examples more reliably than they follow rules. The rules constrain. The patterns teach.
+Consolidation had to come first, because you can't document your way out of too many components. Near duplicates aren't only confusing to a person. To a machine they're contradictory source data. I audited every component with designers and engineers, and 186 became 64. The pages went from 330 to 125.
+
+<Figure src="/work/docs-platform/fig-2-1.svg" alt="186 components consolidated to 64" caption="186 components to 64. Documenting the mess in higher fidelity would only have fed the mess to the AI." label="2.1" cols="8" />
+
+Then I rewrote what survived. Every page got explicit when-to-use and when-not-to-use sections, structured metadata, and behavioral specs that left no room for interpretation. The docs went from "here's how to use this component" to "use this when this condition holds, don't use it when that one does, and here's why."
+
+<Figure src="/work/docs-platform/fig-4-0.svg" alt="A usage page before and after restructuring" caption="A usage page, before and after. Description became instruction." label="2.2" cols="8" />
+
+The categories changed for the same reason the tokens did. Accessory, Formatter, and Hooks describe the code. Buttons, Containers, and Inputs describe intent, and they mean something to a designer, a PM, and a language model alike. Formatter means something only inside the repo.
+
+## Layer three: instructions, not just reference | Instructions
+
+Documentation waits to be asked. A skill doesn't. It loads with every request, whether or not anyone thought to look something up.
+
+A skill is a file that loads into an AI tool alongside a request. It tells the tool which tokens to use, which components, and which rules apply. Without one, the model guesses. With one, it follows the system.
+
+Skills got components right and composition wrong. Agents picked the correct components, then nested a modal inside a modal, or built form layouts no designer would have approved, all from entirely legal parts.
+
+So I built a library of MCP patterns: reference implementations of the compositions we wanted, which agents copy instead of inventing their own. Models follow examples more reliably than they follow rules. The rules constrain. The patterns teach.
 
 <Figure src="/writing/design-systems-for-machines/skill-inputs.svg" alt="Skill input candidates, decided through testing" caption="What goes into a skill was decided by testing, not taste: five candidates, run against real prompts, one combination kept." cols="8" />
 
-## Layer three: a live connection, not a snapshot | Access
+## Layer four: a live connection, not a snapshot | Access
 
 Every AI tool ships with a frozen memory of the world. Your design system changed since then. So the tool guesses, from stale training data, and guesses are exactly what a system exists to eliminate.
 
 The fix is a live interface. Engineering built Ask Ink out as Carta's MCP server. Any tool can now ask the system directly for current tokens, components, and guidance, instead of relying on what it memorized months ago.
 
-The questions it fields are real and small. Is Dropdown the right component here, or should this be Select? What are the rules for grouping buttons? It answers from the usage pages, so the guidance it gives is the guidance we wrote. The cleaner the docs, the smarter the tools.
+The questions it fields are real and small. Is Dropdown the right component here, or should this be Select? What are the rules for grouping buttons? It answers from the usage pages, so the guidance it gives is the guidance we wrote. That is layer two paying for itself.
 
 <Figure src="/writing/design-systems-for-machines/ask-ink-arch.svg" alt="Ask Ink MCP server architecture" caption="Ask Ink: any AI tool queries the system live instead of guessing from training data." cols="8" />
 
-{/* TODO: asset missing: capture of Ask Ink answering a component question. Renders as a labeled slot until /public/writing/design-systems-for-machines/ask-ink-capture.png lands. */}
+<Figure src="/writing/design-systems-for-machines/ask-ink.svg" alt="Ask Ink answering a component question in an AI tool" caption="Ask Ink answering from the structured docs." label="4.2" cols="8" />
 
-<Figure src="/writing/design-systems-for-machines/ask-ink-capture.png" alt="Ask Ink answering a component question in an AI tool" caption="Ask Ink answering from the structured docs." label="3.2" cols="8" />
+## Layer five: instruction without verification is hope | Verification
 
-## Layer four: verification, because instruction without verification is hope | Verification
+You can write perfect skills and still ship wrong output, because nothing in a skill checks whether the tool followed it.
 
-This is the uncomfortable one. You can write perfect skills and still ship wrong output, because nothing checks whether the instructions held.
+Engineering built the half that enforces. Automated PR review checks generated code for component compliance, correct token usage, and accessibility, so the standard holds after the code is written instead of during a designer's review. At generation speed, that's the only review that scales.
 
-I caught our version of this by hand. Early skill outputs used hard-coded color values that looked correct and would have silently broken theming down the line. I caught it because I had audited every token in the system, so I knew what correct application looked like.
+The other half we still do by hand. Early skill outputs used hard-coded color values that looked correct and would have silently broken theming months later. I caught them because I had audited every token in the system, so I knew what correct application looked like.
 
-That was the right method and the wrong infrastructure. It should be a test suite, not an afternoon: standing test prompts with known-correct outputs, run against every change to the skills. We shipped the manual version. The automated one is still on the list.
+That was the right method and the wrong infrastructure. It should be a test suite, not an afternoon: standing prompts with known-correct outputs, run against every change to the skills.
 
-## Layer five: the open gap | The gap
+## Layer six: the open gap | The gap
 
-Here's where I stop describing our work and start describing the gap.
+Design systems drift. Components change, guidance ages, and the only drift detector most teams have is someone noticing. That was survivable when a person shipped every screen.
 
-Design systems drift. Components change, guidance ages, and today the only drift detector is a person noticing. Now the machines are generating against the system all day, so drift spreads as fast as they build.
+Machines generate against the system all day, so drift now spreads as fast as they build. Nobody I know of is measuring the distance between what the system says and what the tools actually produce.
 
-What would monitoring look like for a design system? Nobody has shipped it. It isn't a research problem; every piece is buildable now. It just hasn't been anyone's job yet.
+Versioning has the same hole. When a component deprecates, humans get a changelog and a migration guide. Agents get nothing, and they keep generating the old thing until someone rewrites the skill by hand.
 
-If you're looking for the frontier of design systems work, it's this layer.
-
-## Layer six: the system defines behavior, not just components | Behavior
-
-The last layer surprised me. Once agents started building and talking inside the product, the design system's jurisdiction grew. Components weren't the failure mode. Composition was, and so was conduct.
-
-Before the patterns, every team's agent invented its own answers. One dumped a raw table where a summary belonged. Another asked for missing input as a wall of text instead of options. That's component sprawl again, one interaction at a time.
-
-So agent behavior became part of the system. I wrote rules for asking a user for missing information, for confirming a risky action, and for marking content as generated. At Carta, every exchange touches real money. The system has to say how an agent behaves, or every agent decides alone.
-
-{/* TODO: asset missing: patterns composite. /public/work/ink-ai-ecosystem/fig-5-0.svg (light + dark) is the same composite; copy it to /public/writing/design-systems-for-machines/agent-patterns.svg or repoint this src. */}
-
-<Figure src="/writing/design-systems-for-machines/agent-patterns.svg" alt="Three agent behavior patterns as shipped" caption="Three of the patterns, as shipped." label="6.1" cols="8" />
+Neither is a research problem. Every piece is buildable now. It just hasn't been anyone's job yet, including ours. If you want the open problem in design systems work, this is it.
 
 ## What I'd tell a design system team starting this now | Lessons
 
 **One. Audit your semantic layer first.** Everything else stands on it, and the machines will find every place it lies.
 
-**Two. Test your instructions against real prompts.** Your taste doesn't matter to the model. Its behavior is measurable; measure it.
+**Two. Consolidate before you document.** Writing better docs for 186 components would only have polished the confusion.
 
-**Three. Build with your skeptics.** The teams moving fastest around your system are your best source of truth about what it's missing.
+**Three. Test your instructions against real prompts.** Your taste doesn't matter to the model. Its behavior is measurable; measure it.
 
-**Four. Plan the luck.** Our token cleanup happened to precede the machines by months. Yours doesn't have to be an accident.
+**Four. Build with your skeptics.** The teams moving fastest around your system are your best source of truth about what it's missing.
+
+**Five. Plan the luck.** Our token cleanup happened to precede the machines by months. Yours doesn't have to be an accident.
 
 The design system role isn't shrinking. It's inverting. We used to make tools for the people who make the product. Now the system makes some real share of the product, and our job is to make it worthy of that.
 

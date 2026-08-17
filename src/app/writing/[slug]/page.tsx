@@ -6,6 +6,7 @@ import { getSections } from "@/lib/work";
 import {
   getWritingSlugs,
   getWritingEntry,
+  getAllWriting,
   formatWritingDate,
 } from "@/lib/writing";
 import { WORK_TILES } from "@/lib/workTiles";
@@ -16,6 +17,7 @@ import { Heading } from "@/components/typography/Heading";
 import { Body } from "@/components/typography/Body";
 import { ThemePicker } from "@/components/controls/ThemePicker";
 import { TopScrim } from "@/components/layout/TopScrim";
+import { ArticleBar } from "@/components/layout/ArticleBar";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,12 +47,21 @@ export default async function WritingPage({ params }: Props) {
   // TOC label after a pipe (`## Full Title | Short`); the anchor id still
   // tracks the full title, matching the rendered heading.
   const sections = getSections(content);
-  const firstCaseStudy = WORK_TILES[0];
+  // Footer: the next article (cycling through the writing list, newest first),
+  // stacked above the case study this piece draws on.
+  const articles = getAllWriting();
+  const here = articles.findIndex((a) => a.slug === slug);
+  const nextArticle =
+    articles.length > 1 ? articles[(here + 1) % articles.length] : null;
+  const relatedCaseStudy =
+    WORK_TILES.find((t) => t.slug === meta.related) ?? WORK_TILES[0];
 
   return (
     <>
       {/* Fixed gradient scrim so content dissolves under the header on scroll */}
       <TopScrim />
+      {/* Phone: back-link always pinned, sections behind the hamburger */}
+      <ArticleBar backHref="/#writing" backLabel="Writing" sections={sections} />
       {/* Writing back-link — pinned at the top, col 3 (like the case study Work link) */}
       <div className="hidden md:grid fixed top-6 left-0 right-0 z-70 px-[40px] grid-cols-12 gap-[20px] pointer-events-none">
         <Link
@@ -83,7 +94,7 @@ export default async function WritingPage({ params }: Props) {
           <div className="col-span-full md:col-start-3 md:col-span-10">
             <header>
               {meta.date && (
-                <p className="text-caption uppercase tracking-[0.08em] text-subtle mb-4">
+                <p className="text-caption capitalize text-subtle mb-4">
                   {formatWritingDate(meta.date)}
                 </p>
               )}
@@ -104,25 +115,46 @@ export default async function WritingPage({ params }: Props) {
           </div>
         </Section>
 
-        {/* Next: send readers into the work — the first case study */}
-        {firstCaseStudy && (
-          <div className="mt-[240px]">
-            <div className="border-t border-border" />
-            <div className="grid grid-cols-1 px-4 pt-16 pb-24 md:grid-cols-12 md:gap-[20px] md:px-[40px] md:pt-24 md:pb-32">
+        {/* Next: the following article beside the case study this piece draws
+            on (set per-article via `related` in frontmatter). Cols 3–6 and
+            8–11, leaving col 7 as a gap and col 12 open at the end. */}
+        <div className="mt-[240px]">
+          <div className="border-t border-border" />
+          <div className="grid grid-cols-1 gap-12 px-4 pt-16 pb-24 md:grid-cols-12 md:gap-x-[20px] md:gap-y-0 md:px-[40px] md:pt-24 md:pb-32">
+            {nextArticle && (
               <Link
-                href={`/work/${firstCaseStudy.slug}`}
-                className="group block col-span-full md:col-start-3 md:col-span-10"
+                href={`/writing/${nextArticle.slug}`}
+                className="group block col-span-full md:col-start-3 md:col-span-4"
               >
+                <p className="text-caption capitalize text-subtle mb-4">
+                  Next article
+                </p>
                 <Heading
-                  level={1}
-                  className="text-fg transition-opacity opacity-80 group-hover:opacity-100"
+                  level={2}
+                  className="text-fg"
                 >
-                  {firstCaseStudy.name} →
+                  <span className="link-draw">{nextArticle.title}</span>
                 </Heading>
               </Link>
-            </div>
+            )}
+            {relatedCaseStudy && (
+              <Link
+                href={`/work/${relatedCaseStudy.slug}`}
+                className="group block col-span-full md:col-start-8 md:col-span-4"
+              >
+                <p className="text-caption capitalize text-subtle mb-4">
+                  Related case study
+                </p>
+                <Heading
+                  level={2}
+                  className="text-fg"
+                >
+                  <span className="link-draw">{relatedCaseStudy.name}</span>
+                </Heading>
+              </Link>
+            )}
           </div>
-        )}
+        </div>
       </main>
 
       <ThemePicker />

@@ -1,10 +1,10 @@
 ---
-title: "Scaling Canvas & the Acquisitions Playbook"
-subtitle: "Growing Workday's design system to 150+ designers, then proving it against a $1.55B acquisition."
+title: "Canvas at Workday Scale"
+subtitle: "Founding Workday's design system, scaling it to 150+ designers, and proving it against a $1.55B acquisition."
 company: "Workday"
 year: "2016–2024"
 order: 4
-role: "Product Designer through Staff. I co-founded Canvas, led its scaling across the company, led the Adaptive Insights integration, and codified the acquisitions design playbook."
+role: "Product Designer through Staff. I co-founded Canvas, owned system strategy across 15 product teams, led the Adaptive Insights design integration, and codified the acquisitions design playbook."
 team:
   - "Amit Sharma, Director of UX"
   - "Andy Echenique, UX Researcher"
@@ -16,85 +16,180 @@ hero: "/work/adaptive-insights/hero.png"
 
 ## Overview
 
-Eight years, one system, three acts. In 2016 I co-founded what became Canvas, Workday's design system. Over the next years I scaled it across 15 product teams and 150+ designers. Then it met its hardest test. Workday acquired Adaptive Insights for $1.55 billion, and the integration ran through the system I had helped build.
+Workday runs on a design system that two of us started in 2016. I spent the next eight years making it the company's, and then watching it get tested by something nobody had designed it for.
 
-The work that outlasted both came last. As Staff, I codified what the integration taught us into Workday's acquisitions design playbook. The next acquisition ran through it end to end.
+In 2018 Workday acquired Adaptive Insights for $1.55 billion. 3,800 finance teams came with it, and every one of them had chosen the other product. Moving them onto the platform ran through Canvas.
+
+It held. Later, as Staff, I wrote down why, so the next acquisition would cost less than the first.
 
 ## Background
 
 ### A design landscape made of acquisitions.
 
-Workday's design landscape in 2018 was itself the product of acquisitions. Fragmented component libraries, each from a company bought and never fully integrated. Eighteen different button styles. WCAG compliance at 15%. Building one application page took three dev sprints.
+Workday's design landscape was itself the product of acquisitions. Fragmented component libraries, each from a company bought and never fully integrated. Eighteen different button styles. WCAG compliance at 15%. Building one application page took three dev sprints.
 
-Canvas existed to fix that. It began small. In 2016, two of us defined the first color, typography, and token foundations by reverse-engineering the existing React implementation. That foundation became Canvas, and making it the company's system took the next eight years.
+Nobody had built a system to fix that, and nobody had the authority to make one stick. Workday had grown past 12,000 people, and product teams owned their own roadmaps with no obligation to us.
 
-## Scaling Canvas
+<Figure src="/work/adaptive-insights/toolbar-before.png" caption="Six toolbars, all shipping at once, each from a different team or a different acquisition." />
+
+This was the team doing it: a design systems lead, a visual designer, an accessibility designer, a senior designer, and three developers.
+
+<Figure src="/work/adaptive-insights/team-org.svg" caption="My role and the Canvas team." />
+
+## Challenges
+
+#### 1. No authority to mandate.
+
+Canvas was never anyone's requirement. Teams had their own deadlines, and a design system that slowed them down would simply be routed around. Every team we won, we had to win on the merits.
+
+#### 2. Fifteen teams, fifteen roadmaps.
+
+By 2019 the system served 15 product teams and more than 150 designers. That is more consumers than any team of ours could review, support, or personally onboard. Whatever we built had to work without us in the room.
+
+#### 3. Accessibility was blocking sales.
+
+Compliance sat at 15%. Workday sells to enterprises in 150 countries, where accessibility isn't a quality bar, it's a condition of purchase. That made it the one part of this work with a deadline set outside design.
+
+#### 4. The system had to absorb what it didn't design for.
+
+Workday acquires three to four companies a year. Each arrives with a mature product, its own patterns, and customers who chose it. A system built only for what we already made would break the first time that happened.
+
+<Challenge>Make Canvas the system Workday builds on, without the authority to require it, and durable enough to absorb products it never designed for.</Challenge>
+
+## Founding Canvas
+
+### Two designers and a React codebase.
+
+Canvas started with two of us and no mandate. There was no design system to document, so we worked backwards from what already shipped. We read the existing React implementation and pulled the color, typography, and token decisions out of the code.
+
+That is an unglamorous way to start, and it turned out to be the right one. A system derived from what engineering already built is one engineering can adopt without rewriting. The tokens described the product as it was, not as we wished it were.
+
+That foundation became Canvas. Making it the company's system took the next eight years.
+
+## Scaling
 
 ### One library, earned team by team.
 
-By 2019 I owned system strategy across 15 product teams and 150+ designers. The library consolidated what a decade of acquisitions had scattered. Eighteen button styles became three. Nine toolbar variants became one, with two themes.
+By 2019 I owned system strategy across 15 product teams and more than 150 designers.
 
-Adoption was earned, not mandated. I built the program that carried it. That meant roadshows, weekly office hours, a quarterly release cadence, and a contribution model.
+#### What the system covered.
 
-Adoption grew 30%. By the time I left, every new design system designer at Workday ramped through the onboarding program I built.
+Canvas ended up as four layers. Tokens and assets underneath, components built from them, layouts that arrange the components, and the user flows those layouts compose into. Each layer only depends on the one below it. That is what let a change to a token reach every screen without anyone editing a screen.
 
-The push that mattered most was accessibility. Compliance sat at 15% when we started. Twelve months of component-level checkpoints and audits brought it to 97%. Workday sells to enterprises in 150 countries; accessibility is not a polish item there. It is a purchase requirement.
+<Figure src="/work/adaptive-insights/canvas-structure.svg" caption="Canvas in four layers: tokens and assets, components, layouts, and the flows they compose into." />
+<Figure src="/work/adaptive-insights/system-structure.png" caption="The same layers in detail. Tokens, then the component IA, then the layout set." />
+<Figure src="/work/adaptive-insights/canvas.png" caption="The component library that came out of it." />
 
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/canvas-library.svg" caption="The Canvas component library." />
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/chart-layouts.svg" caption="One dashboard, resolving across sizes and toolbar themes." />
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/toolbar-consolidation.svg" caption="Nine toolbar variants became one, with two themes." />
+#### The consolidation.
+
+Eighteen button styles became three. Six toolbar variants became one component with two themes, Brand and Neutral. I redesigned all twelve button types inside it as separate components, and the chart layouts underneath them followed.
+
+<Figure src="/work/adaptive-insights/toolbar-consolidation.png" caption="Before and after: one component, two themes." />
+<Figure src="/work/adaptive-insights/dialog-alignment.png" caption="The same exercise on a dialog. Colors, button position, text styles, and shape all resolve to one component." />
+
+#### The call I made.
+
+Consolidation means deleting things teams already use. Every variant I cut belonged to someone with a reason for it, and most of the reasons were real. What I offered instead was a component that covered the case properly, and a contribution path when it didn't. What I wouldn't do was keep two things that did one job.
+
+#### The program that carried it.
+
+Adoption was earned, not mandated. I built the program that carried it. Roadshows across the company, weekly office hours, a quarterly release cadence teams could plan around, and a contribution model so designers could extend the system instead of forking it. Adoption grew 30%.
+
+Every enhancement ran the same governance path, so a contribution could come from anywhere and still arrive at the same bar.
+
+<Figure src="/work/adaptive-insights/gov.png" caption="The governance path every component enhancement ran through." />
+
+I also ran hiring for the team and built the onboarding program new design system designers went through. That matters more than it sounds. A system only its authors can operate has a ceiling, and the ceiling is how many hours they have.
+
+#### Accessibility as a condition of sale.
+
+Compliance sat at 15% when we started. Twelve months of component-level checkpoints and audits brought it to 97%, and responsive adoption went from 0% to 60% in the same year.
+
+Component-level is what made it possible. Auditing every product screen would never have finished. Fixing an accessible button once fixes every screen that uses it, which is the argument for having a system at all.
+
+<Figure src="/work/adaptive-insights/component-spec.png" caption="One component's spec: changelog, anatomy, every variation and interaction state, and the accessibility notes with WCAG references. Every component shipped with this." />
+
+#### The rebrand it carried.
+
+The clearest proof came later, with Canvas v11. Workday rebranded, and I rebuilt the token foundation, typography system, and component styling to carry it across 20 product surfaces. The rebrand shipped consistently because the token system carried it, not because 20 teams coordinated. That is the difference between a component library and a system.
 
 ## The Stress Test
 
 ### The customers didn't buy Workday. They bought Adaptive.
 
-An acquisition inverts the usual design system relationship. Normally the system serves teams that already belong to the platform. Here, 3,800 finance teams had chosen a product precisely because of what it was.
+An acquisition inverts the usual design system relationship. Normally the system serves teams that already belong to the platform. Here, 3,800 finance teams had chosen Adaptive Insights precisely because of what it was, and now it had to become part of something else.
 
-Now that product had to become part of something else, without those customers feeling like the thing they bought was being taken away.
+Financial planning doesn't forgive disruption. These were budgeting and forecasting workflows companies ran their quarters on. A migration that confused users for a month would have burned the trust the $1.55 billion was priced on.
 
-Financial planning is also not a domain that forgives disruption. These were budgeting and forecasting workflows that companies ran their quarters on. A migration that confused users for a month would have burned trust the acquisition was priced on.
+It was also Canvas's first test against a mature external system. Coherence is easy to claim inside your own walls, where every team eventually reports to the same person. Adaptive wasn't built to share our assumptions.
 
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/fig-1-0.svg" caption="Two products, two systems, one platform to reconcile." />
+<Figure src="/work/adaptive-insights/adaptive-before.webp" caption="Adaptive Insights as it arrived. A mature product with its own chrome, its own patterns, and 3,800 customers who chose it." cols="6" />
 
-The acquisition was also Canvas's first test against a mature external system. Coherence is easy to claim inside your own walls. Adaptive was not built to share our assumptions. Sequencing was the design problem.
+And Adaptive did not report to us. Design Systems sat under Core Workday. Planning had its own general manager, its own director and senior PM, and its own UX, research, dev, and QA. Every sequencing call and every component verdict below had to survive that structure, which made this as much negotiation as design.
+
+<Figure src="/work/adaptive-insights/stakeholder-org.svg" caption="The stakeholders on a single integration. Two organisations, no shared reporting line, and one design system trying to cross them." cols="6" />
 
 #### Migration in the order users could absorb it.
 
-I directed the migration of Adaptive's workflows, interaction patterns, and visual systems into the shared product foundation across three quarters. The rule I sequenced by: change what signals belonging first, preserve what carries muscle memory longest.
+Sequencing was the design problem. I directed the migration of Adaptive's workflows, interaction patterns, and visual systems into the shared platform across three quarters. The rule I sequenced by: change what signals belonging first, preserve what carries muscle memory longest.
 
-Visual foundations moved early, because they tell users the products are becoming one thing. Core workflow patterns moved last and most carefully, because that's where 3,800 finance teams lived.
+Visual foundations moved early. Color, typography, spacing, the shell around the product. Those tell a user the two products are becoming one thing, and they cost almost nothing to absorb, because nobody has muscle memory for a border radius.
 
-Component by component, I mapped Adaptive's patterns to their Canvas equivalents. I decided what translated directly, what needed adaptation, and where Adaptive had solved something Canvas hadn't, which direction the learning should flow. Integration is not absorption. Some of Adaptive's patterns were better, and they moved into the platform.
+Core workflow patterns moved last and most carefully. That's where those finance teams lived. Every week we left them alone was a week people could keep doing their jobs while everything around them changed.
 
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/fig-2-0.svg" caption="The mapping: adopt, adapt, or absorb upstream." />
+Run that order backwards and you get the worst of both. Users lose the workflows they know while the product still looks like a stranger.
+
+<Figure src="/work/adaptive-insights/brand-transition.png" caption="First move: the marks. Adaptive Insights becomes a Workday company, then becomes Workday." cols="6" />
+
+#### Adopt, adapt, or absorb upstream.
+
+Component by component, I mapped Adaptive's patterns onto their Canvas equivalents, and each one got a verdict. Adopt the Canvas version. Adapt it, because Adaptive's context genuinely differed. Or absorb Adaptive's version upstream, because theirs was better.
+
+<Figure src="/work/adaptive-insights/icon-mapping.png" caption="The mapping, per icon: Adaptive's name, the Canvas name it became, and the library it landed in." cols="6" />
+
+That third verdict is the one most integrations skip. Workday had just paid $1.55 billion for a product that solved problems ours hadn't. Treating integration as pure assimilation throws that away and calls it consistency.
+
+Color is where that played out most clearly. Plan's primaries and type colors moved to Core Workday's semantic names. Its data visualization palette did not, because financial planning needed hues Core Workday didn't carry. Both palettes stayed.
+
+<Figure src="/work/adaptive-insights/palette-mapping.png" caption="Primaries and type colors adopt Core Workday's names. Data viz keeps both palettes, because Plan needed hues Core didn't have." cols="6" />
+
+#### What it looked like when it landed.
+
+Three quarters in, Adaptive was running on Canvas components and Workday chrome. It had a place in the platform rather than a border around it.
+
+<figure className="mt-12 md:col-span-full">
+  <video autoPlay muted loop playsInline className="w-full h-auto">
+    <source src="/work/adaptive-insights/ds21.webm" type="video/webm" />
+    <source src="/work/adaptive-insights/ds21.mp4" type="video/mp4" />
+  </video>
+  <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
+    Adaptive before and after the design system.
+  </figcaption>
+</figure>
+
+<Figure src="/work/adaptive-insights/canvas-pillars.svg" caption="Canvas as foundation; each product pillar extends it. Adaptive became the Planning layer." />
 
 ## The Playbook
 
 ### The second integration shouldn't cost what the first one did.
 
-The integration produced something more valuable than a migrated product: a tested answer to a recurring problem. Before this, every acquisition restarted the same debates on its own timeline, with its own improvised mapping.
+Workday acquires three to four companies a year. Before this, every one restarted the same arguments on its own timeline with its own improvised mapping, and the judgment evaporated along with the team that made it.
 
-Later, as Staff, I codified the process into the acquisitions design playbook. It covered visual reskin sequencing, component mapping methodology, and integration timelines. I wrote it as a repeatable process, not a war story.
+Later, as Staff, I codified the process into Workday's acquisitions design playbook. It covered visual reskin sequencing, component mapping methodology, and integration timelines. I wrote it as a repeatable process rather than a war story, which matters, because a war story is only useful to the people who were in it.
 
-The judgment we had exercised once became something any team could apply. HiredScore, acquired in 2024, ran through it end to end. By the time I left, the playbook was the standing process.
+<Figure src="/work/adaptive-insights/process.png" caption="The process the playbook codified, per component." />
 
-{/* TODO: asset pending */}
-<Figure src="/work/adaptive-insights/fig-3-0.svg" caption="The playbook: sequencing, mapping, timelines." />
+HiredScore, acquired in 2024, ran through it end to end. It was the standing process when I left.
 
 ## Impact
 
 ### The work compounded.
 
-The scaling showed up in the numbers. Customer satisfaction went from 54% to 81%. A unique application page that took three dev sprints to build takes one.
+The scaling showed up in the numbers. Customer satisfaction went from 54% to 81%. Accessibility compliance went from 15% to 97%.
 
-The integration completed on its three-quarter timeline. Adaptive shipped on as Workday Adaptive Planning, the platform's financial planning product.
+The integration completed on its three-quarter timeline. Adaptive shipped on as Workday Adaptive Planning, the platform's financial planning product, extending the same foundation everything else does.
 
-And the playbook turned one migration's lessons into standing infrastructure. HiredScore ran through it, skipping the debates mine had to have from scratch. When I left Workday, the playbook was how acquisitions started.
+When I left, Canvas was the foundation Workday ran on, the onboarding program was how new system designers ramped, and the playbook was how acquisitions started.
 
 ## Reflections
 
@@ -114,4 +209,4 @@ The acquired product had patterns worth absorbing. If you treat integration as p
 
 The playbook exists because the lessons were written down while they were expensive and fresh. A year later, the details that made it useful would have been gone.
 
-<Closing>This is where I learned the job I've been doing ever since. Bring order to a system that wasn't built to share your assumptions, then write the judgment down so it works without you. Years later at Carta, teaching AI tools to build with a design system turned out to be the same problem.</Closing>
+<Closing>This is where I learned the job I've been doing ever since. Bring order to a system that wasn't built to share your assumptions, then write the judgment down so it works without you. Years later at Carta, teaching AI tools to build with a design system turned out to be the same problem wearing new material.</Closing>

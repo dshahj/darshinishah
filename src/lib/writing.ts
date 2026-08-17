@@ -14,6 +14,9 @@ export interface WritingMeta {
   date?: string;
   /** One-paragraph summary, shown under the title and on the home page. */
   excerpt?: string;
+  /** Slug of the case study this piece draws on, shown in the article footer.
+      Falls back to the first tile in WORK_TILES when unset. */
+  related?: string;
 }
 
 export interface WritingEntry {

@@ -9,7 +9,8 @@ team:
   - "Naveed Nadjmabadi, Engineering Manager"
   - "Anthony Nguyen, Principal Designer"
   - "Evan McCormack, Director of Design"
-timeline: "2025–2026, live in production. Ask Ink publicly documented at ink.carta.com."
+timeline: "2025–2026, live in production."
+liveUrl: "https://ink.carta.com"
 hero: "/work/ink-ai-ecosystem/hero.svg"
 heroCaption: "The ecosystem, mapped. Design work feeds one documented system; that system is encoded for machines; machines build with it. Orange is the layer I built."
 ---
@@ -63,7 +64,7 @@ I had started disciplining Ink's token semantics in 2025, before anyone asked fo
 
 <Challenge>Get every AI tool at Carta building with Ink, correctly and automatically, with a design team too small to do it by review.</Challenge>
 
-## The Problems
+## Challenges
 
 #### 1. Probabilistic tools, deterministic system.
 
@@ -127,7 +128,14 @@ Once the skills shipped, agents mostly picked correct components. Then they comp
 So I built a library of MCP patterns, reference implementations that agents learn from. Models imitate working examples more reliably than they obey written rules. The skills set the boundaries. The patterns show how the parts combine.
 
 <Figure src="/work/ink-ai-ecosystem/fig-3-0.svg" caption="How Ask Ink connects Ink to AI tools." />
-<Figure src="/work/ink-ai-ecosystem/fig-3-1.svg" caption="Reference implementations for the five interaction types. Agents copy these shapes instead of inventing their own compositions." />
+<figure className="mt-12 md:col-span-full">
+  <video autoPlay muted loop playsInline className="w-full h-auto">
+    <source src="/work/ink-ai-ecosystem/mcp_alpha.webm" type="video/webm" />
+  </video>
+  <figcaption className="font-inter text-[16px] leading-snug font-light text-muted mt-3 block">
+    Reference implementations for the five interaction types. Agents copy these shapes instead of inventing their own compositions.
+  </figcaption>
+</figure>
 
 #### The judgment call inside it.
 

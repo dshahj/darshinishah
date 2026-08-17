@@ -35,8 +35,8 @@ export const WORK_TILES: WorkTile[] = [
   },
   {
     slug: "adaptive-insights",
-    name: "Scaling Canvas & the Acquisitions Playbook",
-    year: "2018–2024",
-    claim: "Growing Workday's design system to 150+ designers, then proving it against a $1.55B acquisition.",
+    name: "Canvas at Workday Scale",
+    year: "2016–2024",
+    claim: "Founding Workday's design system, scaling it to 150+ designers, and proving it against a $1.55B acquisition.",
   },
 ];

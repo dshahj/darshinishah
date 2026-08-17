@@ -2,6 +2,9 @@
 
 import { useState, useEffect } from "react";
 
+/* Long enough to read as a draw rather than a fade. */
+const DRAW_MS = 1400;
+
 export function GridToggle() {
   const [active, setActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -28,7 +31,9 @@ export function GridToggle() {
 
   return (
     <>
-      {/* Grid overlay */}
+      {/* Grid overlay. Each line scales from a top origin rather than fading,
+          so the set reads as drawing itself down the screen. Easing is a long
+          decelerate: quick to commit, slow to settle. */}
       <div
         className="fixed inset-0 pointer-events-none"
         style={{
@@ -37,14 +42,23 @@ export function GridToggle() {
           gridTemplateColumns: `repeat(${cols}, 1fr)`,
           columnGap: gap,
           padding: `0 ${px}px`,
-          opacity: active ? 1 : 0,
-          transition: "opacity 300ms ease",
         }}
       >
         {Array.from({ length: cols }).map((_, i) => (
           <div key={i} style={{ display: "flex", justifyContent: "space-between" }}>
-            <div style={{ width: 1, height: "100%", background: "rgb(var(--_fg) / 0.12)" }} />
-            <div style={{ width: 1, height: "100%", background: "rgb(var(--_fg) / 0.12)" }} />
+            {[0, 1].map((k) => (
+              <div
+                key={k}
+                style={{
+                  width: 1,
+                  height: "100%",
+                  background: "rgb(var(--_fg) / 0.12)",
+                  transformOrigin: "top",
+                  transform: active ? "scaleY(1)" : "scaleY(0)",
+                  transition: `transform ${DRAW_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                }}
+              />
+            ))}
           </div>
         ))}
       </div>

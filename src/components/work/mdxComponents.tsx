@@ -164,7 +164,7 @@ export function Challenge({ children }: { children?: ReactNode }) {
     <>
       <div className="mt-16 border-t border-border md:col-span-full" />
       <div className="challenge-end mt-6 md:col-span-8">
-        <Caption as="p" className="text-subtle uppercase tracking-[0.08em] mb-3">
+        <Caption as="p" className="capitalize text-subtle mb-3">
           The goal
         </Caption>
         <p className="text-h2 text-fg">{children}</p>
@@ -180,7 +180,7 @@ export function Eyebrow({ children }: { children?: ReactNode }) {
   return (
     <Caption
       as="p"
-      className="essay-eyebrow text-subtle uppercase tracking-[0.08em] mt-12 md:col-span-6"
+      className="essay-eyebrow capitalize text-subtle mt-12 md:col-span-6"
     >
       {children}
     </Caption>
@@ -216,6 +216,7 @@ export function Video({
           src={src}
           poster={poster}
           controls
+          loop
           playsInline
           preload="metadata"
           className="w-full h-auto bg-surface"
@@ -508,7 +509,7 @@ export const writingMdxComponents = {
         className="essay-heading mt-16 scroll-mt-[140px] first:mt-0 md:col-span-8"
       >
         {eyebrow && (
-          <Caption as="p" className="text-subtle uppercase tracking-[0.08em] mb-3">
+          <Caption as="p" className="capitalize text-subtle mb-3">
             {eyebrow}
           </Caption>
         )}

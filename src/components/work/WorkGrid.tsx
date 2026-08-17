@@ -44,7 +44,7 @@ export function WorkGrid() {
           <Link
             key={tile.slug}
             href={`/work/${tile.slug}`}
-            className="relative z-60 bg-bg col-span-full block transition-opacity duration-300 opacity-80 hover:opacity-100 mb-16"
+            className="group relative z-60 bg-bg col-span-full block mb-16"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-[20px]">
               {/* Media — 8 cols, aligned with the title; shown complete (no crop) */}
@@ -91,8 +91,11 @@ export function WorkGrid() {
                 )}
               </div>
               {/* Text — title spans 8 cols, description 6 cols, both from col 5 */}
-              <Heading level={2} className="text-fg col-span-full md:col-start-5 md:col-span-8">{tile.name}</Heading>
-              <p className="text-body text-muted mt-1 col-span-full md:col-start-5 md:col-span-6">{tile.claim}</p>
+              <Heading level={2} className="text-fg col-span-full md:col-start-5 md:col-span-8">
+                {/* Inline span so the underline tracks the text, not the column. */}
+                <span className="link-draw">{tile.name}</span>
+              </Heading>
+              <p className="text-body text-muted mt-1 col-span-full md:col-start-5 md:col-span-4">{tile.claim}</p>
             </div>
           </Link>
         );

@@ -12,8 +12,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// The password lives here only — server-side, never shipped to the client.
-const PASSWORD = "helloaiworld";
+// The password comes from the environment, never from source — this repo is
+// public, so a literal here would be readable by anyone. Set SITE_PASSWORD in
+// .env.local for dev and in the host's env settings for production. If it is
+// unset the gate fails closed: no password will unlock the site.
+const PASSWORD = process.env.SITE_PASSWORD;
 
 // Only allow same-site destinations, so `next` can't be used to bounce the
 // visitor to an arbitrary URL (and never back to /unlock itself).
@@ -40,7 +43,7 @@ export default async function UnlockPage({
   async function unlock(formData: FormData) {
     "use server";
     const password = String(formData.get("password") ?? "");
-    if (password === PASSWORD) {
+    if (PASSWORD && password === PASSWORD) {
       const store = await cookies();
       store.set(UNLOCK_COOKIE, UNLOCK_TOKEN, {
         httpOnly: true,
@@ -77,7 +80,7 @@ export default async function UnlockPage({
             />
             <button
               type="submit"
-              className="w-full rounded-full bg-fg text-bg text-caption uppercase tracking-[0.08em] px-6 py-3 hover:opacity-80 transition-opacity"
+              className="w-full rounded-full bg-fg text-bg text-caption font-eiko capitalize px-6 py-3 hover:opacity-80 transition-opacity"
             >
               Unlock
             </button>
