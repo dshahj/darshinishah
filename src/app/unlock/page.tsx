@@ -82,7 +82,7 @@ export default async function UnlockPage({
               type="submit"
               className="w-full rounded-full bg-fg text-bg text-caption font-eiko capitalize px-6 py-3 hover:opacity-80 transition-opacity"
             >
-              Unlock
+              Unlock Website
             </button>
           </form>
 

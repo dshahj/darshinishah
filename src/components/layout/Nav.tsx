@@ -8,23 +8,28 @@ export function Nav() {
   const [active, setActive] = useState("intro");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  /* Same 160px "current section" line as CaseStudyNav and ArticleBar, so all
+     three rails agree on what is current. This replaced an IntersectionObserver
+     whose ratio threshold a full-height section can never meet: the ratio is
+     measured against the section's own height, so anything taller than the
+     observation band stays below the threshold and the rail never advances. */
   useEffect(() => {
-    const els = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(
-      Boolean
-    ) as HTMLElement[];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { threshold: 0.2, rootMargin: "-10% 0px -60% 0px" }
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onScroll = () => {
+      const line = 160;
+      let current: string = NAV_ITEMS[0].id;
+      for (const { id } of NAV_ITEMS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const handleLinkClick = useCallback((id: string) => {
