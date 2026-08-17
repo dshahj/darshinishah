@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Heading } from "@/components/typography/Heading";
 import { Body } from "@/components/typography/Body";
 import { Caption } from "@/components/typography/Caption";
 import { ThemePicker } from "@/components/controls/ThemePicker";
@@ -60,10 +59,7 @@ export default async function UnlockPage({
     <>
       <main className="min-h-screen grid grid-cols-1 content-center px-6 md:grid-cols-12 md:gap-[20px] md:px-[40px]">
         <div className="col-span-full text-center md:col-start-5 md:col-span-4">
-          <Heading level={2} className="text-fg">
-            Darshini Shah
-          </Heading>
-          <Body className="text-muted mt-3">
+          <Body className="text-muted">
             This site is password-protected. Enter the password to continue —
             you&apos;ll only need to do this once.
           </Body>
