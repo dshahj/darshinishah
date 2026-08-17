@@ -1,29 +1,55 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore, useCallback } from "react";
 
 /* Long enough to read as a draw rather than a fade. */
 const DRAW_MS = 1400;
 
+const GRID_KEY = "show-grid";
+const GRID_EVENT = "show-grid-change";
+/* .98 rather than 768 so a fractional viewport width lands on the same side
+   of the breakpoint the old innerWidth < 768 check put it on. */
+const MOBILE_MQ = "(max-width: 767.98px)";
+
+/* localStorage and matchMedia are external stores: neither exists during SSR
+   and both can change outside React. Reading them through useSyncExternalStore
+   with a server snapshot keeps the first paint deterministic without mirroring
+   them into state from inside an effect. */
+function subscribeGrid(onChange: () => void) {
+  window.addEventListener(GRID_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(GRID_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function subscribeMobile(onChange: () => void) {
+  const mq = window.matchMedia(MOBILE_MQ);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
 export function GridToggle() {
-  const [active, setActive] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const active = useSyncExternalStore(
+    subscribeGrid,
+    () => localStorage.getItem(GRID_KEY) === "true",
+    () => false
+  );
 
-  useEffect(() => {
-    const stored = localStorage.getItem("show-grid") === "true";
-    setActive(stored);
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_MQ).matches,
+    () => false
+  );
 
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+  /* Write, then announce: the event is what pulls the new value back through
+     the store, so the toggle stays the single source of truth. */
+  const handleClick = useCallback(() => {
+    const next = localStorage.getItem(GRID_KEY) !== "true";
+    localStorage.setItem(GRID_KEY, String(next));
+    window.dispatchEvent(new Event(GRID_EVENT));
   }, []);
-
-  function handleClick() {
-    const next = !active;
-    setActive(next);
-    localStorage.setItem("show-grid", String(next));
-  }
 
   const cols    = isMobile ? 4  : 12;
   const px      = isMobile ? 16 : 40;
@@ -67,7 +93,7 @@ export function GridToggle() {
       <button
         onClick={handleClick}
         aria-label="Toggle grid overlay"
-        className="fixed bottom-6 flex items-center justify-center"
+        className="fixed bottom-6 flex items-center justify-center cursor-pointer"
         style={{ left: px, zIndex: 100, opacity: active ? 1 : 0.4 }}
       >
         <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="text-fg">

@@ -1,23 +1,22 @@
 "use client";
 
 import { useRef, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const CHARS = "Darshini Shah".split("");
 const RADIUS = 40;
 
 export function BrandName() {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const router = useRouter();
 
+  // Already home: intercept and scroll instead of re-navigating. Anywhere
+  // else, let the Link handle it so the route is prefetched.
   const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
     if (window.location.pathname === "/") {
+      e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      router.push("/");
     }
-  }, [router]);
+  }, []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     charRefs.current.forEach((span) => {
@@ -49,7 +48,7 @@ export function BrandName() {
   }, []);
 
   return (
-    <a
+    <Link
       href="/"
       onClick={handleClick}
       className="fixed top-6 left-4 md:left-[40px] z-9998 cursor-pointer select-none"
@@ -74,6 +73,6 @@ export function BrandName() {
           {char === " " ? " " : char}
         </span>
       ))}
-    </a>
+    </Link>
   );
 }

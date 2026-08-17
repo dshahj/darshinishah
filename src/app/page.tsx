@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Nav } from "@/components/layout/Nav";
 import { Section } from "@/components/layout/Section";
-import { Footer } from "@/components/layout/Footer";
 import { ThemePicker } from "@/components/controls/ThemePicker";
 import { AudienceSelector } from "@/components/controls/AudienceSelector";
 import { WorkGrid } from "@/components/work/WorkGrid";
