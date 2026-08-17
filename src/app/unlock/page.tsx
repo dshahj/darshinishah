@@ -78,9 +78,12 @@ export default async function UnlockPage({
               placeholder="Password"
               className="w-full rounded-full border border-border bg-transparent px-6 py-3 text-body text-fg text-center placeholder:text-subtle focus:outline-none focus:border-fg transition-colors"
             />
+            {/* Reads as an h2-scale link like View Resume, but stays a real
+                submit button so the form still posts without JavaScript.
+                w-fit keeps the drawn underline to the width of the words. */}
             <button
               type="submit"
-              className="w-full rounded-full bg-fg text-bg text-caption font-eiko capitalize px-6 py-3 hover:opacity-80 transition-opacity"
+              className="text-h2 text-fg link-draw w-fit mx-auto cursor-pointer"
             >
               Unlock Website
             </button>
