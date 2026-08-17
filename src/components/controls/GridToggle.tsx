@@ -68,7 +68,7 @@ export function GridToggle() {
         onClick={handleClick}
         aria-label="Toggle grid overlay"
         className="fixed bottom-6 flex items-center justify-center"
-        style={{ left: px + 32, zIndex: 100, opacity: active ? 1 : 0.4 }}
+        style={{ left: px, zIndex: 100, opacity: active ? 1 : 0.4 }}
       >
         <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="text-fg">
           <rect x="1"    y="0" width="1.2" height="16" fill="currentColor" />
