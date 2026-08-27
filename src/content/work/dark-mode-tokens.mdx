@@ -19,7 +19,7 @@ heroCaption: "A working demo of Ink's components, running on the real tokens. I 
 
 Ink's tokens carried hard-coded hex values and names like gray-200 that describe appearance rather than purpose. Spacing, radii, and elevation weren't in the system at all; they were conventions held in place by review and memory. A second theme can't sit on a foundation that encodes the first theme's assumptions, so dark mode started as an audit rather than as a feature.
 
-I audited every token by hand, in Figma and in code, then restructured the system into three tiers: primitive, semantic, and component. Dark mode shipped across all 64 components in one release in April 2026. I wrote 95% of the production implementation in Claude Code, and engineering reviewed and merged it.
+I audited every token by hand, in Figma and in code. Then I defined a new semantic layer, naming every token for its purpose rather than its appearance. Brand adopted that same semantic foundation, so brand and product build on one vocabulary instead of two. In code, I defined the component tokens and assigned them across the library, which left the system in three tiers: primitive, semantic, and component. Dark mode came last, and it translated almost automatically, with a few manual overrides where the systematic answer looked wrong on screen. It shipped across all 64 components in one release in April 2026, and I wrote 95% of the production implementation in Claude Code, which engineering reviewed and merged.
 
 ## Background
 
@@ -78,6 +78,12 @@ Theming happens entirely at the semantic layer. Swap that one layer, and every s
 #### The semantic layer had to speak Carta's language, not just UI's.
 
 Equity states and data visualization carry meaning in this product: gains and losses, vested and unvested. So they became semantic categories of their own, rather than ad hoc picks from the primitive ramps. A chart's negative value means something. The token says so.
+
+#### Brand and product on one semantic foundation.
+
+Carta's brand team and the product system had kept separate foundations, each holding its own version of the same decisions. I worked with brand to put both on the same semantic layer, so a change to the foundation reaches the marketing site and the product together.
+
+Naming for intent is what made that possible. A token called text-subtle means the same thing on a brand surface and in a cap table. A token named for a particular gray means only itself.
 
 #### Color was the visible problem, not the only one.
 
