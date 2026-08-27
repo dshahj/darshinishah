@@ -111,11 +111,11 @@ export default function Home() {
           {/* Sits below the four values, in the last 4 cols (9–12). */}
           <div className="col-span-full md:col-start-9 md:col-span-4 mt-8 md:mt-12">
             <Body className="text-muted">
-              These are my core values, in that order, because each one makes the
+              These are my values, in that order, because each one makes the
               next possible. I came to them through architecture, and it&apos;s why
               I work on systems. In the buildings I love, the structure isn&apos;t
               hidden behind the beauty. The structure is the beauty. I build
-              product the same way. Find the one logic that runs through
+              product the same way: I find the one logic that runs through
               everything, make it earn its place in what people ship, and sweat
               the details nobody will ever see. A system done right makes everyone
               who builds on it better, people and machines alike.
@@ -144,7 +144,7 @@ export default function Home() {
                   description on cols 5–8 while the role runs to 12. */}
               <div className="md:grid md:grid-cols-8 md:gap-x-[20px]">
                 <Body className="text-muted md:col-span-4">
-                  Rebuilt Ink as shared infrastructure for AI-generated interfaces. Built the skills, MCP patterns, and surface taxonomy that govern AI output at Carta.
+                  Rebuilt Ink so AI tools build with it correctly. Built the skills, MCP patterns, and surface taxonomy that govern AI output at Carta.
                 </Body>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function Home() {
               <Caption as="p" className="text-muted mb-2">Oct 2014–Jul 2016</Caption>
               <div className="md:grid md:grid-cols-8 md:gap-x-[20px]">
                 <Body className="text-muted md:col-span-4">
-                  Designed immersive brand environments for clients including Kendo LVMH, Index Ventures, and Sean Parker&apos;s Institute for Cancer Immunotherapy. Work recognized in Wallpaper, Dezeen, and Minimalissimo.
+                  Designed spatial brand environments for clients including Kendo LVMH, Index Ventures, and Sean Parker&apos;s Institute for Cancer Immunotherapy. Work recognized in Wallpaper, Dezeen, and Minimalissimo.
                 </Body>
               </div>
             </div>
