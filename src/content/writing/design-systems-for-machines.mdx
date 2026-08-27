@@ -9,7 +9,7 @@ For twenty years, a design system had one kind of user: a person. A designer ope
 
 When the docs were vague, the person filled the gap. A sentence like "use sparingly" worked because somebody decided what sparingly meant.
 
-Last year, Carta's design system got a second user. It doesn't read that way.
+Last year, Carta's design system got a second user: the AI tools generating our UI. They don't read that way.
 
 By mid-2025, engineers at Carta were generating UI with Claude Code. Designers were prototyping in Figma Make. Product managers were building flows with tools that had never opened our documentation site and never would.
 
@@ -39,7 +39,7 @@ I started cleaning the color semantics in 2025, before there was a project. When
 
 Tokens give a machine the vocabulary. They say nothing about when to reach for a component, or when to leave it alone.
 
-Ink's documentation was 330 pages describing 186 components, organised the way the people who built it thought about it. Designers told us plainly that they worried they were using components incorrectly. Then we started building Ask Ink on top of those same pages, and an assistant is only as good as the corpus it reads. 330 contradictory pages would have produced confident nonsense.
+Ink's documentation was 330 pages describing 186 components, organized the way the people who built it thought about it. Designers told us plainly that they worried they were using components incorrectly. Then we started building Ask Ink on top of those same pages, and an assistant is only as good as the corpus it reads. 330 contradictory pages would have produced confident, wrong answers.
 
 Consolidation had to come first, because you can't document your way out of too many components. Near duplicates aren't only confusing to a person. To a machine they're contradictory source data. I audited every component with designers and engineers, and 186 became 64. The pages went from 330 to 125.
 
@@ -59,17 +59,17 @@ A skill is a file that loads into an AI tool alongside a request. It tells the t
 
 Skills got components right and composition wrong. Agents picked the correct components, then nested a modal inside a modal, or built form layouts no designer would have approved, all from entirely legal parts.
 
-So I built a library of MCP patterns: reference implementations of the compositions we wanted, which agents copy instead of inventing their own. Models follow examples more reliably than they follow rules. The rules constrain. The patterns teach.
+So I built a library of MCP patterns. MCP, the Model Context Protocol, is the open standard that lets AI tools query outside systems, and the patterns are reference implementations of the compositions we wanted, which agents copy instead of inventing their own. Models follow examples more reliably than they follow rules. The rules constrain. The patterns teach.
 
 <Figure src="/writing/design-systems-for-machines/skill-inputs.svg" alt="Skill input candidates, decided through testing" caption="What goes into a skill was decided by testing, not taste: five candidates, run against real prompts, one combination kept." cols="8" />
 
 ## Layer four: a live connection, not a snapshot | Access
 
-Every AI tool ships with a frozen memory of the world. Your design system changed since then. So the tool guesses, from stale training data, and guesses are exactly what a system exists to eliminate.
+Every AI tool ships with a frozen memory of the world. Your design system changed since then. So the tool guesses, from stale training data, and guesses are what a system exists to eliminate.
 
 The fix is a live interface. Engineering built Ask Ink out as Carta's MCP server. Any tool can now ask the system directly for current tokens, components, and guidance, instead of relying on what it memorized months ago.
 
-The questions it fields are real and small. Is Dropdown the right component here, or should this be Select? What are the rules for grouping buttons? It answers from the usage pages, so the guidance it gives is the guidance we wrote. That is layer two paying for itself.
+The questions it fields are real and small. Is Dropdown the right component here, or should this be Select? What are the rules for grouping buttons? It answers from the usage pages, so the guidance it gives is the guidance we wrote. That's layer two paying for itself.
 
 <Figure src="/writing/design-systems-for-machines/ask-ink-arch.svg" alt="Ask Ink MCP server architecture" caption="Ask Ink: any AI tool queries the system live instead of guessing from training data." cols="8" />
 
@@ -89,7 +89,7 @@ That was the right method and the wrong infrastructure. It should be a test suit
 
 Design systems drift. Components change, guidance ages, and the only drift detector most teams have is someone noticing. That was survivable when a person shipped every screen.
 
-Machines generate against the system all day, so drift now spreads as fast as they build. Nobody I know of is measuring the distance between what the system says and what the tools actually produce.
+Machines generate against the system all day, so drift now spreads as fast as they build. Nobody I know of is measuring the distance between what the system says and what the tools produce.
 
 Versioning has the same hole. When a component deprecates, humans get a changelog and a migration guide. Agents get nothing, and they keep generating the old thing until someone rewrites the skill by hand.
 
@@ -103,10 +103,10 @@ Neither is a research problem. Every piece is buildable now. It just hasn't been
 
 **Three. Test your instructions against real prompts.** Your taste doesn't matter to the model. Its behavior is measurable; measure it.
 
-**Four. Build with your skeptics.** The teams moving fastest around your system are your best source of truth about what it's missing.
+**Four. Build with the teams running ahead of you.** They're moving fastest around your system, which makes them your best source of truth about what it's missing.
 
 **Five. Plan the luck.** Our token cleanup happened to precede the machines by months. Yours doesn't have to be an accident.
 
-The design system role isn't shrinking. It's inverting. We used to make tools for the people who make the product. Now the system makes some real share of the product, and our job is to make it worthy of that.
+The design system role isn't shrinking. It's inverting. We used to make tools for the people who make the product. Now the system makes some of the product itself, and our job is to make it worthy of that.
 
 The machine doesn't extend the benefit of the doubt. It builds what the system says. After twenty years of describing our intentions to people who forgave the gaps, the system finally has to say exactly what it means.
