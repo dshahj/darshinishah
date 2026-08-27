@@ -5,11 +5,11 @@ excerpt: "Past a certain scale you can't control a design system. The work becom
 related: "adaptive-insights"
 ---
 
-The instinct that kills design systems is a good one. You built something careful, people start using it, and someone asks for one more button for their very specific case. Everything in you wants to say no.
+The instinct that kills design systems is a good one. You built something careful, people start using it, and someone asks for one more button for their specific case. Everything in you wants to say no.
 
 I said no for years. It was the wrong answer, and the reason isn't philosophical. It's arithmetic.
 
-Canvas served 15 product teams and more than 150 designers inside a company that grew past 12,000 people. However many people were on the system team, it was never going to be enough to review, approve, and personally build what that many people needed. Control was never actually on the table. What we had was the appearance of control, and every month we defended it, the system fell further behind the product it was supposed to serve.
+Canvas served 15 product teams and more than 150 designers inside a company that grew past 12,000 people. However many people were on the system team, it was never going to be enough to review, approve, and personally build what that many people needed. Control was never on the table. What we had was the appearance of control, and every month we defended it, the system fell further behind the product it was supposed to serve.
 
 ## Ego: defending the system is the trap | The trap
 
@@ -17,13 +17,13 @@ The honest version of why we gatekept isn't process. It's ego, and the belief th
 
 That belief made everything harder. We didn't have the resources to evolve as fast as the company needed, so every request we deflected was a team that went and solved it themselves. The system didn't stay pure. It just stopped being where the work happened.
 
-What changed was accepting that the people using the system should drive how it evolves, and that our job was to shape that rather than police it. This sounds like surrender. It's the opposite. A system that absorbs what teams actually need is harder to route around than one that says no.
+What changed was accepting that the people using the system should drive how it evolves, and that our job was to shape that rather than police it. This sounds like surrender. It's the opposite. A system that absorbs what teams need is harder to route around than one that says no.
 
 ## Intake: turn the requester into a contributor | Intake
 
 Giving up control doesn't mean saying yes to everything. It means replacing the veto with a conversation.
 
-We built an intake process that starts by listening. What's the use case? Why don't the existing components meet it? What are the variables and properties you actually need? Those questions do real work. Most of the time they surface that something existing can stretch, which is the answer the veto would have given, except now the requester agrees with it.
+We built an intake process that starts by listening. What's the use case? Why don't the existing components meet it? What are the variables and properties you need? Those questions do real work. Most of the time they surface that something existing can stretch, which is the answer the veto would have given, except now the requester agrees with it.
 
 When they don't, you've got a specification written by the person closest to the problem, and someone with a reason to help build it.
 
@@ -39,19 +39,19 @@ We moved product design onto Figma and open-sourced Canvas Kit on GitHub in July
 
 They told us. Since open-sourcing we fixed more than 90 reported bugs, many solved by contributors outside our team. After the Figma move our internal community more than doubled, and it flagged at least one inconsistency a week.
 
-Designers are trained to hide flaws until the work is polished. That instinct is actively wrong for a design system, because the system is the foundation other products are built on. An unfound flaw isn't a blemish waiting to be tidied. It's already propagating into everything downstream. Finding it faster is the entire job.
+Designers are trained to hide flaws until the work is polished. That instinct is wrong for a design system, because the system is the foundation other products are built on. An unfound flaw isn't a blemish waiting to be tidied. It's already propagating into everything downstream. Finding it faster is the entire job.
 
 ## Dependencies: what you can't see is what breaks | Dependencies
 
-Here's where giving up control gets genuinely uncomfortable, and where we got it wrong.
+Here's where giving up control gets uncomfortable, and where we got it wrong.
 
-We changed our primary buttons from orange to blue, for accessibility reasons. Good change, well justified. We knew it affected designers and developers and we planned for those.
+We changed our primary buttons from orange to blue, for accessibility reasons. It was a good change, well justified. We knew it affected designers and developers and we planned for those.
 
 We hadn't thought about the education team. Every piece of learning material they'd built showed an orange primary button, and overnight none of it matched the product.
 
 <Figure src="/writing/scaling-a-design-system/button-ripple.png" alt="Illustration of the many teams a single button change reaches" caption="Everyone a button change reaches. Most of them aren't in your standup." label="4.1" cols="8" />
 
-That's what a design system at scale actually is: a set of dependencies you cannot see from inside the team. A component change ripples into training, documentation, marketing screenshots, support material, and sales demos, and nobody from those teams is in your standup. You will not be able to enumerate them. That's precisely why the answer isn't tighter control, which only covers what you already know about.
+That's what a design system at scale is: a set of dependencies you can't see from inside the team. A component change ripples into training, documentation, marketing screenshots, support material, and sales demos, and nobody from those teams is in your standup. You won't be able to enumerate them. That's why the answer isn't tighter control, which only covers what you already know about.
 
 <Figure src="/writing/scaling-a-design-system/stakeholder-map.png" alt="The Canvas stakeholder map, plotting teams by interest and influence" caption="The stakeholder map. Education is on it because we forgot them once." label="4.2" cols="8" />
 
@@ -59,7 +59,7 @@ That's what a design system at scale actually is: a set of dependencies you cann
 
 If you're not going to control what changes, you have to be rigorous about how change arrives. This is the part people skip, and it's what makes the rest survivable.
 
-Breaking changes are the obvious case, but the visual ones are what teams underestimate. Change a button colour or the height of a text input and you can move the layout of a page, break tests, and invalidate documentation. That friction is exactly what makes teams stop upgrading, and a team stuck three versions back is worse than a team that never adopted.
+Breaking changes are the obvious case, but the visual ones are what teams underestimate. Change a button color or the height of a text input and you can move the layout of a page, break tests, and invalidate documentation. That friction is what makes teams stop upgrading, and a team stuck three versions back is worse than a team that never adopted.
 
 So breaking changes got bundled into major releases through semantic versioning. Changelogs recorded everything from a dependency bump to a visual breaking change. And we worked toward aligning visual evolution with Workday's product releases, which happen twice a year, so teams could use change management processes they already had instead of learning ours.
 
@@ -69,8 +69,8 @@ Slowing the rate of change down is what let the system move faster overall. A te
 
 Nobody at Workday was ever told to use Canvas. Adoption grew 30% on roadshows, weekly office hours, a quarterly release cadence, and a contribution model. Mandates would have been faster, and shallower.
 
-That's the trade, and it's worth being clear about what each side costs. Control gets you a system that is exactly what you intended and that fewer people use. Participation gets you a system shaped by people whose judgment you don't fully trust yet, that becomes the thing the company actually builds on.
+That's the trade, and it's worth being clear about what each side costs. Control gets you a system that is exactly what you intended and that fewer people use. Participation gets you a system shaped by people whose judgment you don't fully trust yet, that becomes the thing the company builds on.
 
 The second one requires more process, not less. Intake, testing, versioning, communication. All the unglamorous machinery exists so that letting go doesn't mean losing the thing.
 
-Most design system teams I've talked to are still trying to win the first deal. It isn't available. The only real question is whether you trade deliberately or get overtaken.
+Most design system teams I've talked to are still trying to win the first deal. It isn't available. The only question is whether you trade deliberately or get overtaken.
