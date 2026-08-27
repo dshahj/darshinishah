@@ -7,11 +7,11 @@ related: "ink-ai-ecosystem"
 
 By mid-2025, AI tools were part of how product got built at Carta. Engineers were generating UI with Claude Code. Designers were prototyping in Figma Make. Product managers were building flows with tools they'd found themselves. None of it came from a plan. Teams picked the tools up because they were fast.
 
-I'm the staff designer on Ink, Carta's design system, on a team of three serving seven product teams.
+I'm the staff designer on Ink, Carta's design system, on a team of three serving 7 product teams.
 
-My first instinct was to treat this as a quality problem. Review the output, catch what's off-brand, hold the line. That instinct was wrong, and the numbers are why: three designers cannot review what seven teams can generate.
+My first instinct was to treat this as a quality problem. Review the output, catch what's off-brand, hold the line. That instinct was wrong, and the numbers are why: three designers can't review what 7 teams can generate.
 
-Getting past that took a year, and what I found was three separate changes that had arrived at the same time. AI changed the process, meaning how design work actually gets done. It changed the system, meaning what Ink has to be for machines to build with it. And it changed the product, meaning what we're designing in the first place.
+Getting past that took a year, and what I found was three separate changes that had arrived at the same time. AI changed the process, meaning how design work gets done. It changed the system, meaning what Ink has to be for machines to build with it. And it changed the product, meaning what we're designing in the first place.
 
 They look like one problem from a distance. They need different answers.
 
@@ -33,7 +33,7 @@ The second change was to Ink itself, and it's the one I've written about at most
 
 Design systems have always been ambiguous, and it never mattered, because a human filled every gap with judgment. A machine can't. It doesn't pause at a vague sentence; it picks something and ships. Once tools were generating production UI against Ink, every place the system was vague became a place it was wrong.
 
-So the system had to be rebuilt to say exactly what it means. Semantic tokens instead of names that describe appearance. Documentation restructured into rules rather than descriptions. Skills that load into the tools directly. A live connection through MCP so nothing runs on stale training data. And verification that checks the output after the code is written, because instruction without verification is hope.
+So the system had to be rebuilt to say exactly what it means. Semantic tokens instead of names that describe appearance. Documentation restructured into rules rather than descriptions. Skills that load into the tools directly. A live connection through MCP, the Model Context Protocol that lets AI tools query outside systems, so nothing runs on stale training data. And verification that checks the output after the code is written, because instruction without verification is hope.
 
 That rebuild is a long story on its own, and I've told it separately in [Design systems for machines](/writing/design-systems-for-machines), layer by layer, including the layer nobody has built yet.
 
@@ -41,7 +41,7 @@ That rebuild is a long story on its own, and I've told it separately in [Design 
 
 The third change is the one I still find most interesting, because it isn't about infrastructure at all.
 
-Once agents started answering users inside the product, the design system's jurisdiction grew. So what does a design system say about an agent? Three things, it turns out, and every team needed all three. A design system tells you what a button is. It has nothing to say about how an agent should behave when it doesn't have what it needs from you.
+Once agents started answering users inside the product, the design system's jurisdiction grew. A design system tells you what a button is. It has nothing to say about how an agent should behave when it doesn't have what it needs from you.
 
 Every team building an AI feature hit the same three questions at once. How should this thing behave? Where does it live on the page? And what form should it take at all? Each team was answering separately, per feature. That's the same road component sprawl took the first time.
 
@@ -69,7 +69,7 @@ So I defined the four placements agentic UI can take in Carta's product. In-line
 
 This was the one every team asked first and nobody could answer. AI-generated Carta experiences can take five forms: persistent dashboards, temporary browser views, static documents, inline chat widgets, and embedded MCP apps.
 
-They differ in what persists, what can be shared, and what can read or write Carta data. Those differences matter enormously and they aren't visible from a mockup, which is why teams kept debating the same thing from scratch, project by project.
+They differ in what persists, what can be shared, and what can read or write Carta data. Those differences aren't visible from a mockup, which is why teams kept debating the same thing from scratch, project by project.
 
 I mapped all five into a comparison matrix covering persistence, versioning, sharability, data access, and placement, then wrote rendering rules for each.
 
@@ -85,7 +85,7 @@ The part I'd defend hardest is that the tree names the cases where no format hol
 
 Carta data doesn't only render in Carta's product anymore. It shows up inside Claude conversations and third-party agents, on surfaces we don't own and can't style.
 
-I decided Ink's role there deliberately. It provides the primitives that keep Carta data legible and correct, and it stops there. It doesn't force full branding onto someone else's surface. Forcing full branding onto surfaces we don't own gets Ink blocked. Clean primitives get it adopted.
+I decided Ink's role there deliberately. It provides the primitives that keep Carta data legible and correct, and it stops there. It doesn't force full branding onto someone else's surface. Forcing branding onto a surface we don't own gets Ink blocked; clean primitives get it adopted.
 
 ## Where the work keeps going | What's next
 
@@ -95,6 +95,6 @@ But the system is finite. You clean the tokens, you rewrite the docs, you ship t
 
 Component sprawl happened because a hundred people made a hundred reasonable local decisions and nobody wrote down which one was right. Agent sprawl starts the same way, one interaction at a time.
 
-Which is what the first two changes are for. Fixing the process and the system is what lets you answer the third one once, in a place the tools actually read, instead of answering it again in every feature.
+That's what the first two changes are for. Fixing the process and the system is what lets you answer the third one once, in a place the tools actually read, instead of answering it again in every feature.
 
 Nobody rolled out the agents either. The difference is that this time we could see it happening, and we wrote the answers down before there were a hundred of them.
