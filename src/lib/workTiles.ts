@@ -18,19 +18,19 @@ export const WORK_TILES: WorkTile[] = [
     slug: "ink-ai-ecosystem",
     name: "Designing Ink for the AI Ecosystem",
     year: "2025",
-    claim: "Repositioning a design system from a tool for designers into the operational layer for AI-generated UI",
+    claim: "Repositioning a design system from a tool designers use into the one AI tools build with.",
   },
   {
     slug: "docs-platform",
     name: "Ink Documentation Platform Redesign",
     year: "2025",
-    claim: "Turning a sprawling, distrusted docs site into a single source of truth for humans and machines.",
+    claim: "Cutting a 330-page docs site to 125 so people and machines read one source of truth.",
   },
   {
     slug: "dark-mode-tokens",
     name: "Token Architecture & Dark Mode",
     year: "2024",
-    claim: "Rebuilding Ink's token architecture into scalable semantic foundations.",
+    claim: "Rebuilding Ink's token foundation so a theme is a configuration rather than a project.",
     tileImage: "/work/dark-mode-tokens/herotile-finalinkcaptable-dark.svg",
   },
   {
