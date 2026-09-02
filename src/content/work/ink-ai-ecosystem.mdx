@@ -105,11 +105,13 @@ Writing it was the small part. The hard part was deciding what goes in. I settle
 
 Early versions produced UI that looked right and was quietly wrong. Hard-coded color values sat where semantic tokens belonged, and they would have silently broken theming down the line. I caught it because I had audited every token in the system by hand, so I knew what correct application looked like. I rewrote the skills to encode rules, not just token lists.
 
-#### The line I held.
+#### The call I made.
 
-There was pressure to ship the early versions, and saying no was expensive. Teams were waiting, and every week of delay meant more improvised output. I held anyway, because a skill that fails one time in five teaches teams to stop trusting all of it.
+Holding until the skills were perfect had its own cost. Teams were waiting, and every week of delay meant more improvised output going into the product. So I shipped with a slightly lower bar than I wanted, named exactly which parts were weak, and committed to the fix. An update followed two weeks later, and the skills are still improving.
 
-The bar was agents applying Ink correctly with no designer in the loop. We shipped when we cleared it. Engineering then built automated PR review that checks generated code for component compliance, correct tokens, and accessibility. The standard enforces itself after shipping.
+What made that defensible wasn't optimism. It was that the gaps were known and bounded, and the fix had a date. Perfect and late would have taught teams the system was slow. Good and improving taught them it was alive.
+
+The one bar I wouldn't move was agents applying Ink correctly with no designer in the loop for anything customer-facing. Engineering then built automated PR review that checks generated code for component compliance, correct tokens, and accessibility. The standard enforces itself after shipping.
 
 ## Ask Ink & MCP
 
